@@ -1,6 +1,6 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
-  "id": "se.styrahem.sonoff.zigbee",
+  "id": "tech.sonoff.zigbee",
   "sdk": 3,
   "platforms": [
     "local",
@@ -36,7 +36,7 @@
     "ko": "집에 생명을 불어넣다"
   },
   "category": "lights",
-  "version": "1.10.0",
+  "version": "2.0.0",
   "compatibility": ">=5.0.0",
   "author": {
     "name": "Håkan Åkerberg",

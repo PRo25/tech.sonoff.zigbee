@@ -1,6 +1,6 @@
 {
-  "name": "se.styrahem.sonoff.zigbee",
-  "version": "1.9.0",
+  "name": "tech.sonoff.zigbee",
+  "version": "2.0.0",
   "scripts": {
     "update-ota": "node ota/update-ota.js"
   },
