@@ -1,0 +1,81 @@
+{
+  "triggers": [
+    {
+      "id": "BASIC-ZB1GSP:protection_tripped",
+      "title": {
+        "en": "Protection tripped",
+        "nl": "Beveiliging geactiveerd",
+        "da": "Beskyttelse udløst",
+        "de": "Schutz ausgelöst",
+        "es": "Protección disparada",
+        "fr": "Protection déclenchée",
+        "it": "Protezione intervenuta",
+        "ko": "보호 기능 작동",
+        "no": "Vernet løste ut",
+        "pl": "Zadziałało zabezpieczenie",
+        "ru": "Сработала защита",
+        "sv": "Skyddet löste ut"
+      },
+      "hint": {
+        "en": "The relay opened because a protection limit was exceeded. The cause is inferred from the readings and enabled limits.",
+        "nl": "Het relais is geopend omdat een beveiligingslimiet is overschreden. De oorzaak wordt afgeleid uit de metingen en ingeschakelde limieten.",
+        "da": "Relæet åbnede, fordi en beskyttelsesgrænse blev overskredet. Årsagen udledes af målingerne og de aktiverede grænser.",
+        "de": "Das Relais hat geöffnet, weil ein Schutzgrenzwert überschritten wurde. Die Ursache wird anhand der Messwerte und aktivierten Grenzwerte ermittelt.",
+        "es": "El relé se abrió porque se superó un límite de protección. La causa se deduce de las lecturas y los límites activados.",
+        "fr": "Le relais s'est ouvert parce qu'une limite de protection a été dépassée. La cause est déduite des mesures et des limites activées.",
+        "it": "Il relè si è aperto perché è stato superato un limite di protezione. La causa viene dedotta dalle misurazioni e dai limiti attivi.",
+        "ko": "보호 한도를 초과하여 릴레이가 열렸습니다. 측정값과 활성화된 한도를 바탕으로 원인을 추정합니다.",
+        "no": "Reléet åpnet fordi en beskyttelsesgrense ble overskredet. Årsaken utledes fra målingene og de aktiverte grensene.",
+        "pl": "Przekaźnik otworzył się po przekroczeniu limitu ochrony. Przyczyna jest ustalana na podstawie odczytów i włączonych limitów.",
+        "ru": "Реле разомкнулось из-за превышения защитного предела. Причина определяется по показаниям и включённым ограничениям.",
+        "sv": "Reläet öppnade eftersom en skyddsgräns överskreds. Orsaken härleds från mätvärdena och aktiverade gränser."
+      },
+      "titleFormatted": {
+        "en": "Protection tripped by [[limit]]",
+        "nl": "Beveiliging geactiveerd door [[limit]]",
+        "da": "Beskyttelse udløst af [[limit]]",
+        "de": "Schutz ausgelöst durch [[limit]]",
+        "es": "Protección disparada por [[limit]]",
+        "fr": "Protection déclenchée par [[limit]]",
+        "it": "Protezione intervenuta per [[limit]]",
+        "ko": "[[limit]] 한도로 보호 기능 작동",
+        "no": "Vernet løste ut på grunn av [[limit]]",
+        "pl": "Zabezpieczenie zadziałało przez [[limit]]",
+        "ru": "Защита сработала по пределу: [[limit]]",
+        "sv": "Skyddet löste ut av [[limit]]"
+      },
+      "tokens": [
+        {
+          "name": "current",
+          "type": "number",
+          "title": { "en": "Trip current (A)", "nl": "Stroom bij uitschakelen (A)", "da": "Strøm ved udløsning (A)", "de": "Strom bei Auslösung (A)", "es": "Corriente al disparar (A)", "fr": "Courant au déclenchement (A)", "it": "Corrente all'intervento (A)", "ko": "작동 시 전류(A)", "no": "Strøm ved utløsning (A)", "pl": "Prąd przy zadziałaniu (A)", "ru": "Ток при срабатывании (А)", "sv": "Ström vid utlösning (A)" },
+          "example": 16.2
+        },
+        {
+          "name": "voltage",
+          "type": "number",
+          "title": { "en": "Trip voltage (V)", "nl": "Spanning bij uitschakelen (V)", "da": "Spænding ved udløsning (V)", "de": "Spannung bei Auslösung (V)", "es": "Tensión al disparar (V)", "fr": "Tension au déclenchement (V)", "it": "Tensione all'intervento (V)", "ko": "작동 시 전압(V)", "no": "Spenning ved utløsning (V)", "pl": "Napięcie przy zadziałaniu (V)", "ru": "Напряжение при срабатывании (В)", "sv": "Spänning vid utlösning (V)" },
+          "example": 231
+        },
+        {
+          "name": "power",
+          "type": "number",
+          "title": { "en": "Trip power (W)", "nl": "Vermogen bij uitschakelen (W)", "da": "Effekt ved udløsning (W)", "de": "Leistung bei Auslösung (W)", "es": "Potencia al disparar (W)", "fr": "Puissance au déclenchement (W)", "it": "Potenza all'intervento (W)", "ko": "작동 시 전력(W)", "no": "Effekt ved utløsning (W)", "pl": "Moc przy zadziałaniu (W)", "ru": "Мощность при срабатывании (Вт)", "sv": "Effekt vid utlösning (W)" },
+          "example": 3800
+        }
+      ],
+      "args": [
+        {
+          "name": "limit",
+          "type": "dropdown",
+          "values": [
+            { "id": "any", "title": { "en": "Any limit", "nl": "Een grenswaarde", "da": "En vilkårlig grænse", "de": "Beliebiges Limit", "es": "Cualquier límite", "fr": "N'importe quelle limite", "it": "Qualsiasi limite", "ko": "모든 한도", "no": "En grenseverdi", "pl": "Dowolny limit", "ru": "Любой предел", "sv": "Valfritt gränsvärde" } },
+            { "id": "current", "title": { "en": "Current", "nl": "Stroom", "da": "Strøm", "de": "Strom", "es": "Corriente", "fr": "Courant", "it": "Corrente", "ko": "전류", "no": "Strøm", "pl": "Prąd", "ru": "Ток", "sv": "Ström" } },
+            { "id": "voltage", "title": { "en": "Voltage", "nl": "Spanning", "da": "Spænding", "de": "Spannung", "es": "Tensión", "fr": "Tension", "it": "Tensione", "ko": "전압", "no": "Spenning", "pl": "Napięcie", "ru": "Напряжение", "sv": "Spänning" } },
+            { "id": "power", "title": { "en": "Power", "nl": "Vermogen", "da": "Effekt", "de": "Leistung", "es": "Potencia", "fr": "Puissance", "it": "Potenza", "ko": "전력", "no": "Effekt", "pl": "Moc", "ru": "Мощность", "sv": "Effekt" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

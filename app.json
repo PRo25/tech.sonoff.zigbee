@@ -116,6 +116,191 @@
     ],
     "triggers": [
       {
+        "id": "BASIC-ZB1GSP:protection_tripped",
+        "title": {
+          "en": "Protection tripped",
+          "nl": "Beveiliging geactiveerd",
+          "da": "Beskyttelse udløst",
+          "de": "Schutz ausgelöst",
+          "es": "Protección disparada",
+          "fr": "Protection déclenchée",
+          "it": "Protezione intervenuta",
+          "ko": "보호 기능 작동",
+          "no": "Vernet løste ut",
+          "pl": "Zadziałało zabezpieczenie",
+          "ru": "Сработала защита",
+          "sv": "Skyddet löste ut"
+        },
+        "hint": {
+          "en": "The relay opened because a protection limit was exceeded. The cause is inferred from the readings and enabled limits.",
+          "nl": "Het relais is geopend omdat een beveiligingslimiet is overschreden. De oorzaak wordt afgeleid uit de metingen en ingeschakelde limieten.",
+          "da": "Relæet åbnede, fordi en beskyttelsesgrænse blev overskredet. Årsagen udledes af målingerne og de aktiverede grænser.",
+          "de": "Das Relais hat geöffnet, weil ein Schutzgrenzwert überschritten wurde. Die Ursache wird anhand der Messwerte und aktivierten Grenzwerte ermittelt.",
+          "es": "El relé se abrió porque se superó un límite de protección. La causa se deduce de las lecturas y los límites activados.",
+          "fr": "Le relais s'est ouvert parce qu'une limite de protection a été dépassée. La cause est déduite des mesures et des limites activées.",
+          "it": "Il relè si è aperto perché è stato superato un limite di protezione. La causa viene dedotta dalle misurazioni e dai limiti attivi.",
+          "ko": "보호 한도를 초과하여 릴레이가 열렸습니다. 측정값과 활성화된 한도를 바탕으로 원인을 추정합니다.",
+          "no": "Reléet åpnet fordi en beskyttelsesgrense ble overskredet. Årsaken utledes fra målingene og de aktiverte grensene.",
+          "pl": "Przekaźnik otworzył się po przekroczeniu limitu ochrony. Przyczyna jest ustalana na podstawie odczytów i włączonych limitów.",
+          "ru": "Реле разомкнулось из-за превышения защитного предела. Причина определяется по показаниям и включённым ограничениям.",
+          "sv": "Reläet öppnade eftersom en skyddsgräns överskreds. Orsaken härleds från mätvärdena och aktiverade gränser."
+        },
+        "titleFormatted": {
+          "en": "Protection tripped by [[limit]]",
+          "nl": "Beveiliging geactiveerd door [[limit]]",
+          "da": "Beskyttelse udløst af [[limit]]",
+          "de": "Schutz ausgelöst durch [[limit]]",
+          "es": "Protección disparada por [[limit]]",
+          "fr": "Protection déclenchée par [[limit]]",
+          "it": "Protezione intervenuta per [[limit]]",
+          "ko": "[[limit]] 한도로 보호 기능 작동",
+          "no": "Vernet løste ut på grunn av [[limit]]",
+          "pl": "Zabezpieczenie zadziałało przez [[limit]]",
+          "ru": "Защита сработала по пределу: [[limit]]",
+          "sv": "Skyddet löste ut av [[limit]]"
+        },
+        "tokens": [
+          {
+            "name": "current",
+            "type": "number",
+            "title": {
+              "en": "Trip current (A)",
+              "nl": "Stroom bij uitschakelen (A)",
+              "da": "Strøm ved udløsning (A)",
+              "de": "Strom bei Auslösung (A)",
+              "es": "Corriente al disparar (A)",
+              "fr": "Courant au déclenchement (A)",
+              "it": "Corrente all'intervento (A)",
+              "ko": "작동 시 전류(A)",
+              "no": "Strøm ved utløsning (A)",
+              "pl": "Prąd przy zadziałaniu (A)",
+              "ru": "Ток при срабатывании (А)",
+              "sv": "Ström vid utlösning (A)"
+            },
+            "example": 16.2
+          },
+          {
+            "name": "voltage",
+            "type": "number",
+            "title": {
+              "en": "Trip voltage (V)",
+              "nl": "Spanning bij uitschakelen (V)",
+              "da": "Spænding ved udløsning (V)",
+              "de": "Spannung bei Auslösung (V)",
+              "es": "Tensión al disparar (V)",
+              "fr": "Tension au déclenchement (V)",
+              "it": "Tensione all'intervento (V)",
+              "ko": "작동 시 전압(V)",
+              "no": "Spenning ved utløsning (V)",
+              "pl": "Napięcie przy zadziałaniu (V)",
+              "ru": "Напряжение при срабатывании (В)",
+              "sv": "Spänning vid utlösning (V)"
+            },
+            "example": 231
+          },
+          {
+            "name": "power",
+            "type": "number",
+            "title": {
+              "en": "Trip power (W)",
+              "nl": "Vermogen bij uitschakelen (W)",
+              "da": "Effekt ved udløsning (W)",
+              "de": "Leistung bei Auslösung (W)",
+              "es": "Potencia al disparar (W)",
+              "fr": "Puissance au déclenchement (W)",
+              "it": "Potenza all'intervento (W)",
+              "ko": "작동 시 전력(W)",
+              "no": "Effekt ved utløsning (W)",
+              "pl": "Moc przy zadziałaniu (W)",
+              "ru": "Мощность при срабатывании (Вт)",
+              "sv": "Effekt vid utlösning (W)"
+            },
+            "example": 3800
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=BASIC-ZB1GSP"
+          },
+          {
+            "name": "limit",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "Any limit",
+                  "nl": "Een grenswaarde",
+                  "da": "En vilkårlig grænse",
+                  "de": "Beliebiges Limit",
+                  "es": "Cualquier límite",
+                  "fr": "N'importe quelle limite",
+                  "it": "Qualsiasi limite",
+                  "ko": "모든 한도",
+                  "no": "En grenseverdi",
+                  "pl": "Dowolny limit",
+                  "ru": "Любой предел",
+                  "sv": "Valfritt gränsvärde"
+                }
+              },
+              {
+                "id": "current",
+                "title": {
+                  "en": "Current",
+                  "nl": "Stroom",
+                  "da": "Strøm",
+                  "de": "Strom",
+                  "es": "Corriente",
+                  "fr": "Courant",
+                  "it": "Corrente",
+                  "ko": "전류",
+                  "no": "Strøm",
+                  "pl": "Prąd",
+                  "ru": "Ток",
+                  "sv": "Ström"
+                }
+              },
+              {
+                "id": "voltage",
+                "title": {
+                  "en": "Voltage",
+                  "nl": "Spanning",
+                  "da": "Spænding",
+                  "de": "Spannung",
+                  "es": "Tensión",
+                  "fr": "Tension",
+                  "it": "Tensione",
+                  "ko": "전압",
+                  "no": "Spenning",
+                  "pl": "Napięcie",
+                  "ru": "Напряжение",
+                  "sv": "Spänning"
+                }
+              },
+              {
+                "id": "power",
+                "title": {
+                  "en": "Power",
+                  "nl": "Vermogen",
+                  "da": "Effekt",
+                  "de": "Leistung",
+                  "es": "Potencia",
+                  "fr": "Puissance",
+                  "it": "Potenza",
+                  "ko": "전력",
+                  "no": "Effekt",
+                  "pl": "Moc",
+                  "ru": "Мощность",
+                  "sv": "Effekt"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "MINI-ZB2GS:click",
         "title": {
           "en": "Single click",
@@ -194,6 +379,632 @@
     ]
   },
   "drivers": [
+    {
+      "platforms": [
+        "local",
+        "cloud"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "large": "/drivers/BASIC-ZB1GSP/assets/images/large.png",
+        "small": "/drivers/BASIC-ZB1GSP/assets/images/small.png"
+      },
+      "id": "BASIC-ZB1GSP",
+      "name": {
+        "en": "Sonoff Basic DIN Rail Switch ZB1GSP (with power monitoring)",
+        "nl": "Sonoff Basic DIN-railschakelaar ZB1GSP (met vermogensmeting)",
+        "da": "Sonoff Basic DIN-skinne-afbryder ZB1GSP (med effektmåling)",
+        "de": "Sonoff Basic DIN Rail Schalter ZB1GSP (mit Leistungsmessung)",
+        "es": "Interruptor Sonoff Basic DIN Rail ZB1GSP (con medición de energía)",
+        "fr": "Interrupteur rail DIN Sonoff Basic ZB1GSP (avec mesure de puissance)",
+        "it": "Interruttore Sonoff Basic DIN Rail ZB1GSP (con misurazione di potenza)",
+        "ko": "Sonoff Basic DIN 레일 스위치 ZB1GSP (전력 측정)",
+        "no": "Sonoff Basic DIN-skinnebryter ZB1GSP (med effektmåling)",
+        "pl": "Włącznik na szynę DIN Sonoff Basic ZB1GSP (z pomiarem mocy)",
+        "ru": "Реле Sonoff Basic для DIN-рейки ZB1GSP (с измерением мощности)",
+        "sv": "Sonoff Basic DIN-skenebrytare ZB1GSP (med effektmätning)"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff",
+        "measure_power",
+        "measure_voltage",
+        "measure_current",
+        "meter_power",
+        "meter_power.today",
+        "meter_power.month",
+        "alarm_generic"
+      ],
+      "capabilitiesOptions": {
+        "meter_power.today": {
+          "title": {
+            "en": "Energy today",
+            "nl": "Energie vandaag",
+            "da": "Energi i dag",
+            "de": "Energie heute",
+            "es": "Energía de hoy",
+            "fr": "Énergie aujourd'hui",
+            "it": "Energia oggi",
+            "ko": "오늘의 에너지",
+            "no": "Energi i dag",
+            "pl": "Energia dzisiaj",
+            "ru": "Энергия за сегодня",
+            "sv": "Energi i dag"
+          }
+        },
+        "meter_power.month": {
+          "title": {
+            "en": "Energy this month",
+            "nl": "Energie deze maand",
+            "da": "Energi denne måned",
+            "de": "Energie diesen Monat",
+            "es": "Energía de este mes",
+            "fr": "Énergie ce mois-ci",
+            "it": "Energia questo mese",
+            "ko": "이번 달 에너지",
+            "no": "Energi denne måneden",
+            "pl": "Energia w tym miesiącu",
+            "ru": "Энергия за этот месяц",
+            "sv": "Energi denna månad"
+          }
+        },
+        "alarm_generic": {
+          "title": {
+            "en": "Overload protection",
+            "nl": "Overbelastingsbeveiliging",
+            "da": "Overbelastningsbeskyttelse",
+            "de": "Überlastschutz",
+            "es": "Protección contra sobrecarga",
+            "fr": "Protection contre les surcharges",
+            "it": "Protezione da sovraccarico",
+            "ko": "과부하 보호",
+            "no": "Overbelastningsvern",
+            "pl": "Ochrona przed przeciążeniem",
+            "ru": "Защита от перегрузки",
+            "sv": "Överbelastningsskydd"
+          }
+        }
+      },
+      "energy": {
+        "meterPowerImportedCapability": "meter_power"
+      },
+      "icon": "/drivers/BASIC-ZB1GSP/assets/icon.svg",
+      "zigbee": {
+        "manufacturerName": [
+          "SONOFF"
+        ],
+        "productId": [
+          "BASIC-ZB1GSP"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              6,
+              1794,
+              64529
+            ],
+            "bindings": [
+              6,
+              1794,
+              64529
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/BASIC-ZB1GSP/assets/learn.svg",
+          "instruction": {
+            "en": "Press and hold the button on top for about 10 seconds until the green LED blinks rapidly.",
+            "nl": "Houd de knop bovenop ongeveer 10 seconden ingedrukt totdat de groene led snel knippert.",
+            "da": "Hold knappen øverst inde i ca. 10 sekunder, indtil den grønne LED blinker hurtigt.",
+            "de": "Halte die Taste oben etwa 10 Sekunden gedrückt, bis die grüne LED schnell blinkt.",
+            "es": "Mantén pulsado el botón superior durante unos 10 segundos hasta que el LED verde parpadee rápidamente.",
+            "fr": "Maintenez le bouton supérieur enfoncé pendant environ 10 secondes, jusqu'à ce que la LED verte clignote rapidement.",
+            "it": "Tieni premuto il pulsante superiore per circa 10 secondi finché il LED verde lampeggia rapidamente.",
+            "ko": "상단 버튼을 약 10초 동안 길게 눌러 녹색 LED가 빠르게 깜박일 때까지 기다리세요.",
+            "no": "Hold knappen på toppen inne i omtrent 10 sekunder til den grønne LED-en blinker raskt.",
+            "pl": "Przytrzymaj górny przycisk przez około 10 sekund, aż zielona dioda zacznie szybko migać.",
+            "ru": "Удерживайте верхнюю кнопку около 10 секунд, пока зелёный светодиод не начнёт быстро мигать.",
+            "sv": "Håll knappen på ovansidan intryckt i cirka 10 sekunder tills den gröna lysdioden blinkar snabbt."
+          }
+        }
+      },
+      "settings": [
+        {
+          "id": "network_indicator",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Network indicator LED",
+            "nl": "Netwerk-led",
+            "da": "LED for netværksindikator",
+            "de": "Netzwerk-LED",
+            "es": "LED indicador de red",
+            "fr": "LED d'état réseau",
+            "it": "LED indicatore di rete",
+            "ko": "네트워크 표시 LED",
+            "no": "Nettverks-LED",
+            "pl": "Dioda wskaźnika sieci",
+            "ru": "Сетевой индикатор",
+            "sv": "Nätverksindikator"
+          }
+        },
+        {
+          "id": "power_on_behavior",
+          "type": "dropdown",
+          "value": "off",
+          "label": {
+            "en": "Power-on behavior",
+            "nl": "Gedrag bij inschakelen",
+            "da": "Adfærd ved opstart",
+            "de": "Einschaltverhalten",
+            "es": "Comportamiento al encender",
+            "fr": "Comportement à la mise sous tension",
+            "it": "Comportamento all'accensione",
+            "ko": "전원 복구 동작",
+            "no": "Oppførsel ved påslag",
+            "pl": "Zachowanie po włączeniu zasilania",
+            "ru": "Поведение после включения питания",
+            "sv": "Beteende vid tillslag"
+          },
+          "values": [
+            {
+              "id": "off",
+              "label": {
+                "en": "Off",
+                "nl": "Uit",
+                "da": "Fra",
+                "de": "Aus",
+                "es": "Apagado",
+                "fr": "Éteint",
+                "it": "Spento",
+                "ko": "꺼짐",
+                "no": "Av",
+                "pl": "Wyłączone",
+                "ru": "Выкл.",
+                "sv": "Av"
+              }
+            },
+            {
+              "id": "on",
+              "label": {
+                "en": "On",
+                "nl": "Aan",
+                "da": "Til",
+                "de": "Ein",
+                "es": "Encendido",
+                "fr": "Allumé",
+                "it": "Acceso",
+                "ko": "켜짐",
+                "no": "På",
+                "pl": "Włączone",
+                "ru": "Вкл.",
+                "sv": "På"
+              }
+            },
+            {
+              "id": "last_state",
+              "label": {
+                "en": "Last state",
+                "nl": "Laatste status",
+                "da": "Seneste tilstand",
+                "de": "Letzter Zustand",
+                "es": "Último estado",
+                "fr": "Dernier état",
+                "it": "Ultimo stato",
+                "ko": "마지막 상태",
+                "no": "Siste tilstand",
+                "pl": "Ostatni stan",
+                "ru": "Последнее состояние",
+                "sv": "Senaste läge"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Inching",
+            "nl": "Inching",
+            "da": "Inching",
+            "de": "Inching",
+            "es": "Inching",
+            "fr": "Inching",
+            "it": "Inching",
+            "ko": "인칭",
+            "no": "Inching",
+            "pl": "Inching",
+            "ru": "Импульсный режим",
+            "sv": "Inching"
+          },
+          "children": [
+            {
+              "id": "inching_control",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Enable automatic switching",
+                "nl": "Automatisch schakelen inschakelen",
+                "da": "Aktivér automatisk skift",
+                "de": "Automatisches Schalten aktivieren",
+                "es": "Activar conmutación automática",
+                "fr": "Activer la commutation automatique",
+                "it": "Abilita commutazione automatica",
+                "ko": "자동 전환 사용",
+                "no": "Aktiver automatisk veksling",
+                "pl": "Włącz automatyczne przełączanie",
+                "ru": "Включить автоматическое переключение",
+                "sv": "Aktivera automatisk växling"
+              }
+            },
+            {
+              "id": "inching_mode",
+              "type": "dropdown",
+              "value": "off",
+              "label": {
+                "en": "Action",
+                "nl": "Actie",
+                "da": "Handling",
+                "de": "Aktion",
+                "es": "Acción",
+                "fr": "Action",
+                "it": "Azione",
+                "ko": "동작",
+                "no": "Handling",
+                "pl": "Akcja",
+                "ru": "Действие",
+                "sv": "Åtgärd"
+              },
+              "values": [
+                {
+                  "id": "off",
+                  "label": {
+                    "en": "Turn off after on",
+                    "nl": "Uit na aan",
+                    "da": "Sluk efter tænd",
+                    "de": "Nach Ein ausschalten",
+                    "es": "Apagar tras encender",
+                    "fr": "Éteindre après allumage",
+                    "it": "Spegni dopo l'accensione",
+                    "ko": "켜진 후 끄기",
+                    "no": "Av etter på",
+                    "pl": "Wyłącz po włączeniu",
+                    "ru": "Выключить после включения",
+                    "sv": "Av efter på"
+                  }
+                },
+                {
+                  "id": "on",
+                  "label": {
+                    "en": "Turn on after off",
+                    "nl": "Aan na uit",
+                    "da": "Tænd efter sluk",
+                    "de": "Nach Aus einschalten",
+                    "es": "Encender tras apagar",
+                    "fr": "Allumer après extinction",
+                    "it": "Accendi dopo lo spegnimento",
+                    "ko": "꺼진 후 켜기",
+                    "no": "På etter av",
+                    "pl": "Włącz po wyłączeniu",
+                    "ru": "Включить после выключения",
+                    "sv": "På efter av"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "inching_time",
+              "type": "number",
+              "value": 1,
+              "min": 0.5,
+              "max": 3599.5,
+              "step": 0.5,
+              "label": {
+                "en": "Time (seconds)",
+                "nl": "Tijd (seconden)",
+                "da": "Tid (sekunder)",
+                "de": "Zeit (Sekunden)",
+                "es": "Tiempo (segundos)",
+                "fr": "Durée (secondes)",
+                "it": "Tempo (secondi)",
+                "ko": "시간(초)",
+                "no": "Tid (sekunder)",
+                "pl": "Czas (sekundy)",
+                "ru": "Время (секунды)",
+                "sv": "Tid (sekunder)"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Overload protection",
+            "nl": "Overbelastingsbeveiliging",
+            "da": "Overbelastningsbeskyttelse",
+            "de": "Überlastschutz",
+            "es": "Protección contra sobrecarga",
+            "fr": "Protection contre les surcharges",
+            "it": "Protezione da sovraccarico",
+            "ko": "과부하 보호",
+            "no": "Overbelastningsvern",
+            "pl": "Ochrona przed przeciążeniem",
+            "ru": "Защита от перегрузки",
+            "sv": "Överbelastningsskydd"
+          },
+          "children": [
+            {
+              "id": "outlet_control_protect",
+              "type": "label",
+              "value": "?",
+              "label": {
+                "en": "Outlet control protection",
+                "nl": "Uitgangsbeveiliging",
+                "da": "Udgangsbeskyttelse",
+                "de": "Ausgangsschutz",
+                "es": "Protección de salida",
+                "fr": "Protection de la sortie",
+                "it": "Protezione dell'uscita",
+                "ko": "출력 보호",
+                "no": "Utgangsbeskyttelse",
+                "pl": "Ochrona wyjścia",
+                "ru": "Защита выхода",
+                "sv": "Utgångsskydd"
+              },
+              "hint": {
+                "en": "Read-only status reported by the device. ON means enabled; OFF means disabled.",
+                "nl": "Alleen-lezen status van het apparaat. ON betekent ingeschakeld; OFF betekent uitgeschakeld.",
+                "da": "Skrivebeskyttet status fra enheden. ON betyder aktiveret; OFF betyder deaktiveret.",
+                "de": "Schreibgeschützter Gerätestatus. ON bedeutet aktiviert; OFF bedeutet deaktiviert.",
+                "es": "Estado de solo lectura del dispositivo. ON significa activado; OFF significa desactivado.",
+                "fr": "État en lecture seule du périphérique. ON signifie activé ; OFF signifie désactivé.",
+                "it": "Stato del dispositivo in sola lettura. ON significa attivo; OFF significa disattivo.",
+                "ko": "장치에서 보고한 읽기 전용 상태입니다. ON은 사용, OFF는 사용 안 함을 의미합니다.",
+                "no": "Skrivebeskyttet status fra enheten. ON betyr aktivert; OFF betyr deaktivert.",
+                "pl": "Stan urządzenia tylko do odczytu. ON oznacza włączone; OFF oznacza wyłączone.",
+                "ru": "Состояние устройства только для чтения. ON означает включено; OFF означает выключено.",
+                "sv": "Skrivskyddad status från enheten. ON betyder aktiverat; OFF betyder inaktiverat."
+              }
+            },
+            {
+              "id": "current_protect_enabled",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Enable overcurrent protection",
+                "nl": "Overstroombeveiliging inschakelen",
+                "da": "Aktivér overstrømsbeskyttelse",
+                "de": "Überstromschutz aktivieren",
+                "es": "Activar protección contra sobrecorriente",
+                "fr": "Activer la protection contre les surintensités",
+                "it": "Abilita protezione da sovracorrente",
+                "ko": "과전류 보호 사용",
+                "no": "Aktiver overstrømsvern",
+                "pl": "Włącz ochronę nadprądową",
+                "ru": "Включить защиту от сверхтока",
+                "sv": "Aktivera överströmsskydd"
+              }
+            },
+            {
+              "id": "max_current_protect",
+              "type": "number",
+              "value": 32,
+              "min": 0.1,
+              "max": 32,
+              "step": 0.1,
+              "label": {
+                "en": "Maximum current (A)",
+                "nl": "Max. stroom (A)",
+                "da": "Maks. strøm (A)",
+                "de": "Max. Strom (A)",
+                "es": "Corriente máx. (A)",
+                "fr": "Courant max. (A)",
+                "it": "Corrente massima (A)",
+                "ko": "최대 전류(A)",
+                "no": "Maks. strøm (A)",
+                "pl": "Maks. prąd (A)",
+                "ru": "Макс. ток (А)",
+                "sv": "Max ström (A)"
+              }
+            },
+            {
+              "id": "min_current_enabled",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Enable minimum current",
+                "nl": "Minimale stroom inschakelen",
+                "da": "Aktivér minimumsstrøm",
+                "de": "Mindeststrom aktivieren",
+                "es": "Activar corriente mínima",
+                "fr": "Activer le courant minimum",
+                "it": "Abilita corrente minima",
+                "ko": "최소 전류 사용",
+                "no": "Aktiver minimumsstrøm",
+                "pl": "Włącz prąd minimalny",
+                "ru": "Включить минимальный ток",
+                "sv": "Aktivera minimiström"
+              }
+            },
+            {
+              "id": "min_current_protect",
+              "type": "number",
+              "value": 0.1,
+              "min": 0.1,
+              "max": 32,
+              "step": 0.1,
+              "label": {
+                "en": "Minimum current (A)",
+                "nl": "Min. stroom (A)",
+                "da": "Min. strøm (A)",
+                "de": "Min. Strom (A)",
+                "es": "Corriente mín. (A)",
+                "fr": "Courant min. (A)",
+                "it": "Corrente minima (A)",
+                "ko": "최소 전류(A)",
+                "no": "Min. strøm (A)",
+                "pl": "Min. prąd (A)",
+                "ru": "Мин. ток (А)",
+                "sv": "Min ström (A)"
+              },
+              "hint": {
+                "en": "The device opens the relay when the current falls below this value.",
+                "nl": "Het apparaat opent het relais wanneer de stroom onder deze waarde daalt.",
+                "da": "Enheden åbner relæet, når strømmen falder under denne værdi.",
+                "de": "Das Gerät öffnet das Relais, wenn der Strom unter diesen Wert fällt.",
+                "es": "El dispositivo abre el relé cuando la corriente cae por debajo de este valor.",
+                "fr": "L'appareil ouvre le relais lorsque le courant passe sous cette valeur.",
+                "it": "Il dispositivo apre il relè quando la corrente scende sotto questo valore.",
+                "ko": "전류가 이 값 아래로 떨어지면 장치가 릴레이를 엽니다.",
+                "no": "Enheten åpner reléet når strømmen faller under denne verdien.",
+                "pl": "Urządzenie otwiera przekaźnik, gdy prąd spadnie poniżej tej wartości.",
+                "ru": "Устройство размыкает реле, если ток опускается ниже этого значения.",
+                "sv": "Enheten öppnar reläet när strömmen sjunker under detta värde."
+              }
+            },
+            {
+              "id": "voltage_protect_enabled",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Enable overvoltage protection",
+                "nl": "Overspanningsbeveiliging inschakelen",
+                "da": "Aktivér overspændingsbeskyttelse",
+                "de": "Überspannungsschutz aktivieren",
+                "es": "Activar protección contra sobretensión",
+                "fr": "Activer la protection contre les surtensions",
+                "it": "Abilita protezione da sovratensione",
+                "ko": "과전압 보호 사용",
+                "no": "Aktiver overspenningsvern",
+                "pl": "Włącz ochronę przed przepięciem",
+                "ru": "Включить защиту от перенапряжения",
+                "sv": "Aktivera överspänningsskydd"
+              }
+            },
+            {
+              "id": "max_voltage_protect",
+              "type": "number",
+              "value": 277,
+              "min": 85,
+              "max": 277,
+              "step": 1,
+              "label": {
+                "en": "Maximum voltage (V)",
+                "nl": "Max. spanning (V)",
+                "da": "Maks. spænding (V)",
+                "de": "Max. Spannung (V)",
+                "es": "Tensión máx. (V)",
+                "fr": "Tension max. (V)",
+                "it": "Tensione massima (V)",
+                "ko": "최대 전압(V)",
+                "no": "Maks. spenning (V)",
+                "pl": "Maks. napięcie (V)",
+                "ru": "Макс. напряжение (В)",
+                "sv": "Max spänning (V)"
+              }
+            },
+            {
+              "id": "min_voltage_enabled",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Enable minimum voltage",
+                "nl": "Minimale spanning inschakelen",
+                "da": "Aktivér minimumsspænding",
+                "de": "Mindestspannung aktivieren",
+                "es": "Activar tensión mínima",
+                "fr": "Activer la tension minimum",
+                "it": "Abilita tensione minima",
+                "ko": "최소 전압 사용",
+                "no": "Aktiver minimumsspenning",
+                "pl": "Włącz napięcie minimalne",
+                "ru": "Включить минимальное напряжение",
+                "sv": "Aktivera minimispänning"
+              }
+            },
+            {
+              "id": "min_voltage_protect",
+              "type": "number",
+              "value": 165,
+              "min": 165,
+              "max": 277,
+              "step": 1,
+              "label": {
+                "en": "Minimum voltage (V)",
+                "nl": "Min. spanning (V)",
+                "da": "Min. spænding (V)",
+                "de": "Min. Spannung (V)",
+                "es": "Tensión mín. (V)",
+                "fr": "Tension min. (V)",
+                "it": "Tensione minima (V)",
+                "ko": "최소 전압(V)",
+                "no": "Min. spenning (V)",
+                "pl": "Min. napięcie (V)",
+                "ru": "Мин. напряжение (В)",
+                "sv": "Min spänning (V)"
+              },
+              "hint": {
+                "en": "The device opens the relay when the voltage falls below this value.",
+                "nl": "Het apparaat opent het relais wanneer de spanning onder deze waarde daalt.",
+                "da": "Enheden åbner relæet, når spændingen falder under denne værdi.",
+                "de": "Das Gerät öffnet das Relais, wenn die Spannung unter diesen Wert fällt.",
+                "es": "El dispositivo abre el relé cuando la tensión cae por debajo de este valor.",
+                "fr": "L'appareil ouvre le relais lorsque la tension passe sous cette valeur.",
+                "it": "Il dispositivo apre il relè quando la tensione scende sotto questo valore.",
+                "ko": "전압이 이 값 아래로 떨어지면 장치가 릴레이를 엽니다.",
+                "no": "Enheten åpner reléet når spenningen faller under denne verdien.",
+                "pl": "Urządzenie otwiera przekaźnik, gdy napięcie spadnie poniżej tej wartości.",
+                "ru": "Устройство размыкает реле, если напряжение опускается ниже этого значения.",
+                "sv": "Enheten öppnar reläet när spänningen sjunker under detta värde."
+              }
+            },
+            {
+              "id": "power_protect_enabled",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Enable overpower protection",
+                "nl": "Oververmogenbeveiliging inschakelen",
+                "da": "Aktivér beskyttelse mod for høj effekt",
+                "de": "Überleistungsschutz aktivieren",
+                "es": "Activar protección contra sobrepotencia",
+                "fr": "Activer la protection contre la surpuissance",
+                "it": "Abilita protezione da sovrapotenza",
+                "ko": "과전력 보호 사용",
+                "no": "Aktiver overeffektvern",
+                "pl": "Włącz ochronę przed nadmierną mocą",
+                "ru": "Включить защиту от перегрузки по мощности",
+                "sv": "Aktivera övereffektskydd"
+              }
+            },
+            {
+              "id": "max_power_protect",
+              "type": "number",
+              "value": 7680,
+              "min": 10,
+              "max": 7680,
+              "step": 1,
+              "label": {
+                "en": "Maximum power (W)",
+                "nl": "Max. vermogen (W)",
+                "da": "Maks. effekt (W)",
+                "de": "Max. Leistung (W)",
+                "es": "Potencia máx. (W)",
+                "fr": "Puissance max. (W)",
+                "it": "Potenza massima (W)",
+                "ko": "최대 전력(W)",
+                "no": "Maks. effekt (W)",
+                "pl": "Maks. moc (W)",
+                "ru": "Макс. мощность (Вт)",
+                "sv": "Max effekt (W)"
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "platforms": [
         "local",

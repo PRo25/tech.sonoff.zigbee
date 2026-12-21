@@ -1,0 +1,125 @@
+{
+  "id": "BASIC-ZB1GSP",
+  "name": {
+    "en": "Sonoff Basic DIN Rail Switch ZB1GSP (with power monitoring)",
+    "nl": "Sonoff Basic DIN-railschakelaar ZB1GSP (met vermogensmeting)",
+    "da": "Sonoff Basic DIN-skinne-afbryder ZB1GSP (med effektmåling)",
+    "de": "Sonoff Basic DIN Rail Schalter ZB1GSP (mit Leistungsmessung)",
+    "es": "Interruptor Sonoff Basic DIN Rail ZB1GSP (con medición de energía)",
+    "fr": "Interrupteur rail DIN Sonoff Basic ZB1GSP (avec mesure de puissance)",
+    "it": "Interruttore Sonoff Basic DIN Rail ZB1GSP (con misurazione di potenza)",
+    "ko": "Sonoff Basic DIN 레일 스위치 ZB1GSP (전력 측정)",
+    "no": "Sonoff Basic DIN-skinnebryter ZB1GSP (med effektmåling)",
+    "pl": "Włącznik na szynę DIN Sonoff Basic ZB1GSP (z pomiarem mocy)",
+    "ru": "Реле Sonoff Basic для DIN-рейки ZB1GSP (с измерением мощности)",
+    "sv": "Sonoff Basic DIN-skenebrytare ZB1GSP (med effektmätning)"
+  },
+  "class": "socket",
+  "capabilities": [
+    "onoff",
+    "measure_power",
+    "measure_voltage",
+    "measure_current",
+    "meter_power",
+    "meter_power.today",
+    "meter_power.month",
+    "alarm_generic"
+  ],
+  "capabilitiesOptions": {
+    "meter_power.today": {
+      "title": {
+        "en": "Energy today",
+        "nl": "Energie vandaag",
+        "da": "Energi i dag",
+        "de": "Energie heute",
+        "es": "Energía de hoy",
+        "fr": "Énergie aujourd'hui",
+        "it": "Energia oggi",
+        "ko": "오늘의 에너지",
+        "no": "Energi i dag",
+        "pl": "Energia dzisiaj",
+        "ru": "Энергия за сегодня",
+        "sv": "Energi i dag"
+      }
+    },
+    "meter_power.month": {
+      "title": {
+        "en": "Energy this month",
+        "nl": "Energie deze maand",
+        "da": "Energi denne måned",
+        "de": "Energie diesen Monat",
+        "es": "Energía de este mes",
+        "fr": "Énergie ce mois-ci",
+        "it": "Energia questo mese",
+        "ko": "이번 달 에너지",
+        "no": "Energi denne måneden",
+        "pl": "Energia w tym miesiącu",
+        "ru": "Энергия за этот месяц",
+        "sv": "Energi denna månad"
+      }
+    },
+    "alarm_generic": {
+      "title": {
+        "en": "Overload protection",
+        "nl": "Overbelastingsbeveiliging",
+        "da": "Overbelastningsbeskyttelse",
+        "de": "Überlastschutz",
+        "es": "Protección contra sobrecarga",
+        "fr": "Protection contre les surcharges",
+        "it": "Protezione da sovraccarico",
+        "ko": "과부하 보호",
+        "no": "Overbelastningsvern",
+        "pl": "Ochrona przed przeciążeniem",
+        "ru": "Защита от перегрузки",
+        "sv": "Överbelastningsskydd"
+      }
+    }
+  },
+  "energy": {
+    "meterPowerImportedCapability": "meter_power"
+  },
+  "icon": "{{driverAssetsPath}}/icon.svg",
+  "zigbee": {
+    "manufacturerName": [
+      "SONOFF"
+    ],
+    "productId": [
+      "BASIC-ZB1GSP"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          6,
+          1794,
+          64529
+        ],
+        "bindings": [
+          6,
+          1794,
+          64529
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/learn.svg",
+      "instruction": {
+        "en": "Press and hold the button on top for about 10 seconds until the green LED blinks rapidly.",
+        "nl": "Houd de knop bovenop ongeveer 10 seconden ingedrukt totdat de groene led snel knippert.",
+        "da": "Hold knappen øverst inde i ca. 10 sekunder, indtil den grønne LED blinker hurtigt.",
+        "de": "Halte die Taste oben etwa 10 Sekunden gedrückt, bis die grüne LED schnell blinkt.",
+        "es": "Mantén pulsado el botón superior durante unos 10 segundos hasta que el LED verde parpadee rápidamente.",
+        "fr": "Maintenez le bouton supérieur enfoncé pendant environ 10 secondes, jusqu'à ce que la LED verte clignote rapidement.",
+        "it": "Tieni premuto il pulsante superiore per circa 10 secondi finché il LED verde lampeggia rapidamente.",
+        "ko": "상단 버튼을 약 10초 동안 길게 눌러 녹색 LED가 빠르게 깜박일 때까지 기다리세요.",
+        "no": "Hold knappen på toppen inne i omtrent 10 sekunder til den grønne LED-en blinker raskt.",
+        "pl": "Przytrzymaj górny przycisk przez około 10 sekund, aż zielona dioda zacznie szybko migać.",
+        "ru": "Удерживайте верхнюю кнопку около 10 секунд, пока зелёный светодиод не начнёт быстро мигать.",
+        "sv": "Håll knappen på ovansidan intryckt i cirka 10 sekunder tills den gröna lysdioden blinkar snabbt."
+      }
+    }
+  },
+  "$extends": [
+    "defaults"
+  ]
+}
