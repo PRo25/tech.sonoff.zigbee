@@ -209,6 +209,19 @@ class SonoffBasicZB1GSP extends SonoffBase {
                     this.setCapabilityValue('meter_power.month', value / 1000).catch(this.error);
                 }
             });
+            sonoffCluster.on('attr.outputEnergyToday', value => {
+                if (this.isValidReading(value)) {
+                    this.setCapabilityValue('meter_power.exported.today', value / 1000).catch(this.error);
+                }
+            });
+            sonoffCluster.on('attr.outputEnergyMonth', value => {
+                if (this.isValidReading(value)) {
+                    this.setCapabilityValue('meter_power.exported.month', value / 1000).catch(this.error);
+                }
+            });
+            sonoffCluster.on('attr.totalOutputEnergyConsumption', value => {
+                this.setExportedTotalEnergy(value);
+            });
         }
 
         const meteringCluster = endpoint.clusters.metering;
@@ -382,6 +395,9 @@ class SonoffBasicZB1GSP extends SonoffBase {
                 'acCurrentCurrentValue',
                 'energyToday',
                 'energyMonth',
+                'outputEnergyToday',
+                'outputEnergyMonth',
+                'totalOutputEnergyConsumption',
             ]);
 
             if (this.isValidReading(values.acCurrentVoltageValue)) {
@@ -400,6 +416,15 @@ class SonoffBasicZB1GSP extends SonoffBase {
             }
             if (this.isValidReading(values.energyMonth)) {
                 await this.setCapabilityValue('meter_power.month', values.energyMonth / 1000);
+            }
+            if (this.isValidReading(values.outputEnergyToday)) {
+                await this.setCapabilityValue('meter_power.exported.today', values.outputEnergyToday / 1000);
+            }
+            if (this.isValidReading(values.outputEnergyMonth)) {
+                await this.setCapabilityValue('meter_power.exported.month', values.outputEnergyMonth / 1000);
+            }
+            if (this.isValidReading(values.totalOutputEnergyConsumption)) {
+                this.setExportedTotalEnergy(values.totalOutputEnergyConsumption);
             }
         } catch (error) {
             this.log('Could not read power measurements:', error.message);
@@ -448,6 +473,30 @@ class SonoffBasicZB1GSP extends SonoffBase {
                     minInterval: 60,
                     maxInterval: 3600,
                     minChange: 50,
+                },
+                {
+                    endpointId: 1,
+                    cluster: SonoffCluster,
+                    attributeName: 'outputEnergyToday',
+                    minInterval: 60,
+                    maxInterval: 3600,
+                    minChange: 50,
+                },
+                {
+                    endpointId: 1,
+                    cluster: SonoffCluster,
+                    attributeName: 'outputEnergyMonth',
+                    minInterval: 60,
+                    maxInterval: 3600,
+                    minChange: 50,
+                },
+                {
+                    endpointId: 1,
+                    cluster: SonoffCluster,
+                    attributeName: 'totalOutputEnergyConsumption',
+                    minInterval: 60,
+                    maxInterval: 3600,
+                    minChange: 10,
                 },
                 {
                     endpointId: 1,
@@ -572,7 +621,14 @@ class SonoffBasicZB1GSP extends SonoffBase {
 
     setTotalEnergy(wattHours) {
         if (!Number.isFinite(wattHours)) return;
-        this.setCapabilityValue('meter_power', wattHours / 1000).catch(this.error);
+        const kilowattHours = wattHours / 1000;
+        this.setCapabilityValue('meter_power', kilowattHours).catch(this.error);
+        this.setCapabilityValue('meter_power.imported', kilowattHours).catch(this.error);
+    }
+
+    setExportedTotalEnergy(wattHours) {
+        if (!Number.isFinite(wattHours)) return;
+        this.setCapabilityValue('meter_power.exported', wattHours / 1000).catch(this.error);
     }
 
     handleFaultCode(value) {

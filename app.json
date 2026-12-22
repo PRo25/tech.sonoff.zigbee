@@ -413,11 +413,47 @@
         "measure_voltage",
         "measure_current",
         "meter_power",
+        "meter_power.imported",
+        "meter_power.exported",
         "meter_power.today",
         "meter_power.month",
+        "meter_power.exported.today",
+        "meter_power.exported.month",
         "alarm_generic"
       ],
       "capabilitiesOptions": {
+        "meter_power.imported": {
+          "title": {
+            "en": "Imported energy",
+            "nl": "Geïmporteerde energie",
+            "da": "Importeret energi",
+            "de": "Importierte Energie",
+            "es": "Energía importada",
+            "fr": "Énergie importée",
+            "it": "Energia importata",
+            "ko": "수입 에너지",
+            "no": "Importert energi",
+            "pl": "Energia pobrana",
+            "ru": "Потреблённая энергия",
+            "sv": "Importerad energi"
+          }
+        },
+        "meter_power.exported": {
+          "title": {
+            "en": "Exported energy",
+            "nl": "Geëxporteerde energie",
+            "da": "Eksporteret energi",
+            "de": "Exportierte Energie",
+            "es": "Energía exportada",
+            "fr": "Énergie exportée",
+            "it": "Energia esportata",
+            "ko": "수출 에너지",
+            "no": "Eksportert energi",
+            "pl": "Energia oddana",
+            "ru": "Переданная энергия",
+            "sv": "Exporterad energi"
+          }
+        },
         "meter_power.today": {
           "title": {
             "en": "Energy today",
@@ -432,6 +468,38 @@
             "pl": "Energia dzisiaj",
             "ru": "Энергия за сегодня",
             "sv": "Energi i dag"
+          }
+        },
+        "meter_power.exported.today": {
+          "title": {
+            "en": "Exported energy today",
+            "nl": "Vandaag geëxporteerde energie",
+            "da": "Eksporteret energi i dag",
+            "de": "Heute exportierte Energie",
+            "es": "Energía exportada hoy",
+            "fr": "Énergie exportée aujourd'hui",
+            "it": "Energia esportata oggi",
+            "ko": "오늘 수출 에너지",
+            "no": "Eksportert energi i dag",
+            "pl": "Energia oddana dzisiaj",
+            "ru": "Переданная энергия за сегодня",
+            "sv": "Exporterad energi i dag"
+          }
+        },
+        "meter_power.exported.month": {
+          "title": {
+            "en": "Exported energy this month",
+            "nl": "Deze maand geëxporteerde energie",
+            "da": "Eksporteret energi denne måned",
+            "de": "Diesen Monat exportierte Energie",
+            "es": "Energía exportada este mes",
+            "fr": "Énergie exportée ce mois-ci",
+            "it": "Energia esportata questo mese",
+            "ko": "이번 달 수출 에너지",
+            "no": "Eksportert energi denne måneden",
+            "pl": "Energia oddana w tym miesiącu",
+            "ru": "Переданная энергия за этот месяц",
+            "sv": "Exporterad energi denna månad"
           }
         },
         "meter_power.month": {
@@ -468,7 +536,8 @@
         }
       },
       "energy": {
-        "meterPowerImportedCapability": "meter_power"
+        "meterPowerImportedCapability": "meter_power.imported",
+        "meterPowerExportedCapability": "meter_power.exported"
       },
       "icon": "/drivers/BASIC-ZB1GSP/assets/icon.svg",
       "zigbee": {
