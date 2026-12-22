@@ -39,6 +39,7 @@
     "values": [
       { "id": "off", "label": { "en": "Off", "nl": "Uit", "da": "Fra", "de": "Aus", "es": "Apagado", "fr": "Éteint", "it": "Spento", "ko": "꺼짐", "no": "Av", "pl": "Wyłączone", "ru": "Выкл.", "sv": "Av" } },
       { "id": "on", "label": { "en": "On", "nl": "Aan", "da": "Til", "de": "Ein", "es": "Encendido", "fr": "Allumé", "it": "Acceso", "ko": "켜짐", "no": "På", "pl": "Włączone", "ru": "Вкл.", "sv": "På" } },
+      { "id": "toggle", "label": { "en": "Toggle", "nl": "Omschakelen", "da": "Skift", "de": "Umschalten", "es": "Alternar", "fr": "Basculer", "it": "Inverti", "ko": "전환", "no": "Veksle", "pl": "Przełącz", "ru": "Переключить", "sv": "Växla" } },
       { "id": "last_state", "label": { "en": "Last state", "nl": "Laatste status", "da": "Seneste tilstand", "de": "Letzter Zustand", "es": "Último estado", "fr": "Dernier état", "it": "Ultimo stato", "ko": "마지막 상태", "no": "Siste tilstand", "pl": "Ostatni stan", "ru": "Последнее состояние", "sv": "Senaste läge" } }
     ]
   },

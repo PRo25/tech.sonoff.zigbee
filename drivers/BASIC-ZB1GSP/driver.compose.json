@@ -25,6 +25,7 @@
     "meter_power.exported",
     "meter_power.today",
     "meter_power.month",
+    "meter_power.yesterday",
     "meter_power.exported.today",
     "meter_power.exported.month",
     "alarm_generic"
@@ -124,6 +125,22 @@
         "pl": "Energia w tym miesiącu",
         "ru": "Энергия за этот месяц",
         "sv": "Energi denna månad"
+      }
+    },
+    "meter_power.yesterday": {
+      "title": {
+        "en": "Energy yesterday",
+        "nl": "Energie gisteren",
+        "da": "Energi i går",
+        "de": "Energie gestern",
+        "es": "Energía de ayer",
+        "fr": "Énergie d'hier",
+        "it": "Energia di ieri",
+        "ko": "어제 에너지",
+        "no": "Energi i går",
+        "pl": "Energia wczoraj",
+        "ru": "Энергия за вчера",
+        "sv": "Energi i går"
       }
     },
     "alarm_generic": {

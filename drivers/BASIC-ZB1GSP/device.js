@@ -209,6 +209,11 @@ class SonoffBasicZB1GSP extends SonoffBase {
                     this.setCapabilityValue('meter_power.month', value / 1000).catch(this.error);
                 }
             });
+            sonoffCluster.on('attr.energyYesterday', value => {
+                if (this.isValidReading(value)) {
+                    this.setCapabilityValue('meter_power.yesterday', value / 1000).catch(this.error);
+                }
+            });
             sonoffCluster.on('attr.outputEnergyToday', value => {
                 if (this.isValidReading(value)) {
                     this.setCapabilityValue('meter_power.exported.today', value / 1000).catch(this.error);
@@ -395,6 +400,7 @@ class SonoffBasicZB1GSP extends SonoffBase {
                 'acCurrentCurrentValue',
                 'energyToday',
                 'energyMonth',
+                'energyYesterday',
                 'outputEnergyToday',
                 'outputEnergyMonth',
                 'totalOutputEnergyConsumption',
@@ -416,6 +422,9 @@ class SonoffBasicZB1GSP extends SonoffBase {
             }
             if (this.isValidReading(values.energyMonth)) {
                 await this.setCapabilityValue('meter_power.month', values.energyMonth / 1000);
+            }
+            if (this.isValidReading(values.energyYesterday)) {
+                await this.setCapabilityValue('meter_power.yesterday', values.energyYesterday / 1000);
             }
             if (this.isValidReading(values.outputEnergyToday)) {
                 await this.setCapabilityValue('meter_power.exported.today', values.outputEnergyToday / 1000);
@@ -470,6 +479,14 @@ class SonoffBasicZB1GSP extends SonoffBase {
                     endpointId: 1,
                     cluster: SonoffCluster,
                     attributeName: 'energyMonth',
+                    minInterval: 60,
+                    maxInterval: 3600,
+                    minChange: 50,
+                },
+                {
+                    endpointId: 1,
+                    cluster: SonoffCluster,
+                    attributeName: 'energyYesterday',
                     minInterval: 60,
                     maxInterval: 3600,
                     minChange: 50,
