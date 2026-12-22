@@ -684,28 +684,41 @@ class SonoffBasicZB1GSP extends SonoffBase {
         return value > 0x7fffffff ? value - 0x100000000 : value;
     }
 
-    onUninit() {
-        this._activePoll?.stop();
-    }
-
-    onDeleted() {
+    _teardown() {
         this._activePoll?.stop();
         if (this._powerPollInterval) this.homey.clearInterval(this._powerPollInterval);
+        this._powerPollInterval = null;
         if (this._settingsRetryTimer) this.homey.clearTimeout(this._settingsRetryTimer);
+        this._settingsRetryTimer = null;
         for (const timer of this._pollSoonTimers || []) this.homey.clearTimeout(timer);
+        this._pollSoonTimers = [];
         if (this._availabilityTimer) this.homey.clearTimeout(this._availabilityTimer);
+        this._availabilityTimer = null;
 
         const endpoint = this.zclNode?.endpoints?.[1];
         if (endpoint?.bindings?.[CLUSTER.TIME.NAME] === this._timeServerBinding) {
             endpoint.unbind(CLUSTER.TIME.NAME);
         }
+        this._timeServerBinding = null;
 
         if (this.node?.handleFrame === this._availabilityFrameHandler) {
             this.node.handleFrame = this._originalHandleFrame;
         }
+        this._availabilityFrameHandler = null;
+        this._originalHandleFrame = null;
         if (this.zclNode?.sendFrame === this._availabilitySendFrame) {
             this.zclNode.sendFrame = this._originalSendFrame;
         }
+        this._availabilitySendFrame = null;
+        this._originalSendFrame = null;
+    }
+
+    onUninit() {
+        this._teardown();
+    }
+
+    onDeleted() {
+        this._teardown();
         super.onDeleted();
     }
 }
