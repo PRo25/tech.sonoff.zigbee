@@ -26,6 +26,14 @@ MINI-ZB2GS-L Smart Switch
 - Switch mode, detach mode, power-on behavior, delay, and inching settings
 - Sonoff-specific switch configuration
 
+ZBMINI-R2 Smart Switch
+- Zigbee on/off relay switch
+- Physical button and app control
+- Detach relay and virtual switch modes
+- Switch mode, power-on behavior, and delayed power-on settings
+- Inching settings for automatic on or off switching
+- Physical button click Flow trigger
+
 SONOFF MINI-ZBRBS Roller Shutter
 - Zigbee roller-shutter position control
 - Open, close, and stop operation

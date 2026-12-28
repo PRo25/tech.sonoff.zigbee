@@ -50,8 +50,8 @@
         "type": "dropdown",
         "value": "off",
         "label": {
-          "en": "Detach Relay",
-          "it": "Stacca Relè"
+          "en": "Detach switch",
+          "it": "Stacca interruttore"
         },
         "values": [
           {

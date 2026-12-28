@@ -380,7 +380,7 @@
           "nl": "Enkele klik"
         },
         "hint": {
-          "en": "This trigger fires when the physical switch is pressed and the 'Detach Relay' setting is enabled.",
+          "en": "This trigger fires when the physical switch is pressed and the 'Detach switch' setting is enabled.",
           "it": "Questo trigger si attiva quando viene premuto l'interruttore fisico e l'impostazione 'Stacca Relè' è abilitata.",
           "nl": "Deze trigger wordt geactiveerd wanneer de fysieke schakelaar wordt ingedrukt en de instelling 'Relais ontkoppelen' is ingeschakeld.",
           "da": "Denne trigger aktiveres, når der trykkes på den fysiske kontakt, og indstillingen 'Frakobl relæ' er aktiveret.",
@@ -418,7 +418,7 @@
           "nl": "Enkele klik"
         },
         "hint": {
-          "en": "This trigger fires when the physical switch is pressed and the 'Detach Relay' setting is enabled.",
+          "en": "This trigger fires when the physical switch is pressed and the 'Detach switch' setting is enabled.",
           "it": "Questo trigger si attiva quando viene premuto l'interruttore fisico e l'impostazione 'Stacca Relè' è abilitata.",
           "nl": "Deze trigger wordt geactiveerd wanneer de fysieke schakelaar wordt ingedrukt en de instelling 'Relais ontkoppelen' is ingeschakeld.",
           "da": "Denne trigger aktiveres, når der trykkes på den fysiske kontakt, og indstillingen 'Frakobl relæ' er aktiveret.",
@@ -436,6 +436,44 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=MINI-ZB2GS-L"
+          }
+        ]
+      },
+      {
+        "id": "ZBMINIR2:click",
+        "title": {
+          "en": "Single click",
+          "da": "Enkelt klik",
+          "de": "Einzelklick",
+          "es": "Clic único",
+          "fr": "Clic unique",
+          "it": "Clic singolo",
+          "no": "Enkel klikk",
+          "sv": "Enstaka klick",
+          "pl": "Pojedyncze kliknięcie",
+          "ru": "Одиночный клик",
+          "ko": "단일 클릭",
+          "nl": "Enkele klik"
+        },
+        "hint": {
+          "en": "This trigger fires when the physical switch is pressed and the 'Detach switch' setting is enabled.",
+          "it": "Questo trigger si attiva quando viene premuto l'interruttore fisico e l'impostazione 'Stacca Relè' è abilitata.",
+          "nl": "Deze trigger wordt geactiveerd wanneer de fysieke schakelaar wordt ingedrukt en de instelling 'Relais ontkoppelen' is ingeschakeld.",
+          "da": "Denne trigger aktiveres, når der trykkes på den fysiske kontakt, og indstillingen 'Frakobl relæ' er aktiveret.",
+          "de": "Dieser Trigger wird ausgelöst, wenn der physische Schalter gedrückt wird und die Einstellung 'Relais trennen' aktiviert ist.",
+          "es": "Este activador se dispara cuando se presiona el interruptor físico y la configuración 'Desconectar relé' está habilitada.",
+          "fr": "Ce déclencheur s'active lorsque l'interrupteur physique est pressé et que le paramètre 'Détacher le relais' est activé.",
+          "no": "Denne utløseren aktiveres når den fysiske bryteren trykkes og innstillingen 'Koble fra relé' er aktivert.",
+          "sv": "Denna trigger aktiveras när den fysiska strömbrytaren trycks och inställningen 'Frånkoppla relä' är aktiverad.",
+          "pl": "Ten wyzwalacz uruchamia się, gdy zostanie naciśnięty fizyczny przełącznik, a ustawienie 'Odłącz przekaźnik' jest włączone.",
+          "ru": "Этот триггер срабатывает при нажатии физического переключателя и включенной настройке 'Отсоединить реле'.",
+          "ko": "물리적 스위치를 누르고 '릴레이 분리' 설정이 활성화된 경우 이 트리거가 실행됩니다."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ZBMINIR2"
           }
         ]
       }
@@ -1504,8 +1542,8 @@
               "type": "dropdown",
               "value": "off",
               "label": {
-                "en": "Detach Relay",
-                "it": "Stacca Relè"
+                "en": "Detach switch",
+                "it": "Stacca interruttore"
               },
               "values": [
                 {
@@ -1818,8 +1856,8 @@
               "type": "dropdown",
               "value": "off",
               "label": {
-                "en": "Detach Relay",
-                "it": "Stacca Relè"
+                "en": "Detach switch",
+                "it": "Stacca interruttore"
               },
               "values": [
                 {
@@ -2499,6 +2537,326 @@
           }
         }
       ]
+    },
+    {
+      "platforms": [
+        "local",
+        "cloud"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "large": "/drivers/ZBMINIR2/assets/images/large.png",
+        "small": "/drivers/ZBMINIR2/assets/images/small.png"
+      },
+      "id": "ZBMINIR2",
+      "name": {
+        "en": "ZBMINI-R2 Switch",
+        "sv": "ZBMINI-R2 Strömbrytare"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "SONOFF"
+        ],
+        "productId": [
+          "ZBMINIR2"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              6,
+              64529
+            ],
+            "bindings": [
+              6
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/ZBMINIR2/assets/learn.svg",
+          "instruction": {
+            "en": "Press the button on the top for approx. 10 seconds until the green LED blinks rapidly."
+          }
+        }
+      },
+      "settings": [
+        {
+          "id": "TurboMode",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Turbo Mode",
+            "it": "Modalità Turbo"
+          },
+          "hint": {
+            "en": "Enhancing the signal strength.",
+            "it": "Migliora la forza del segnale."
+          }
+        },
+        {
+          "id": "network_led",
+          "type": "checkbox",
+          "value": true,
+          "label": {
+            "en": "Network Indicator",
+            "it": "Indicatore di rete"
+          }
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Switch Mode",
+            "it": "Cambia Modalità"
+          },
+          "children": [
+            {
+              "id": "switch_mode",
+              "type": "dropdown",
+              "label": {
+                "en": "Mode",
+                "it": "Modalità"
+              },
+              "value": "0",
+              "values": [
+                {
+                  "id": "0",
+                  "label": {
+                    "en": "Edge Mode",
+                    "it": "Modalità Edge"
+                  }
+                },
+                {
+                  "id": "1",
+                  "label": {
+                    "en": "Pulse Mode",
+                    "it": "Modalità Impulso"
+                  }
+                },
+                {
+                  "id": "2",
+                  "label": {
+                    "en": "Following Mode",
+                    "it": "Modalità Inseguimento"
+                  }
+                },
+                {
+                  "id": "130",
+                  "label": {
+                    "en": "Following Mode (Reverse)",
+                    "it": "Modalità Inseguimento (Inverti)"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "detach_mode",
+              "type": "dropdown",
+              "value": "off",
+              "label": {
+                "en": "Detach switch",
+                "it": "Stacca interruttore"
+              },
+              "values": [
+                {
+                  "id": "off",
+                  "label": {
+                    "en": "Off (Normal switch)",
+                    "it": "Off (Interruttore normale)"
+                  }
+                },
+                {
+                  "id": "on_button",
+                  "label": {
+                    "en": "On - Button only",
+                    "it": "On - Solo pulsante fisico"
+                  }
+                },
+                {
+                  "id": "on_button_switch",
+                  "label": {
+                    "en": "On - Button & App Switch (Virtual)",
+                    "it": "On - Pulsante fisico e Switch App (Virtuale)"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Power-on",
+            "it": "Accensione"
+          },
+          "children": [
+            {
+              "id": "power_on_behavior",
+              "type": "dropdown",
+              "label": {
+                "en": "Power-on State",
+                "it": "Stato all'Accensione"
+              },
+              "hint": {
+                "en": "The state of the device when the power restores from a power outage or being turned off physically.",
+                "it": "Stato del dispositivo al momento dell'interruzione dell'alimentazione o dello spegnimento dell'interruttore."
+              },
+              "value": "off",
+              "values": [
+                {
+                  "id": "on",
+                  "label": {
+                    "en": "On",
+                    "it": "Acceso"
+                  }
+                },
+                {
+                  "id": "off",
+                  "label": {
+                    "en": "Off",
+                    "it": "Spento"
+                  }
+                },
+                {
+                  "id": "toggle",
+                  "label": {
+                    "en": "Toggle",
+                    "it": "Alterna"
+                  }
+                },
+                {
+                  "id": "last_state",
+                  "label": {
+                    "en": "Previous",
+                    "it": "Precedente"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "power_on_delay_state",
+              "type": "checkbox",
+              "value": false,
+              "hint": {
+                "en": "Power-on state will be delayed for the time you set.",
+                "it": "Lo stato all'accensione sarà ritardato per il tempo impostato."
+              },
+              "label": {
+                "en": "Delay",
+                "it": "Ritardo"
+              }
+            },
+            {
+              "id": "power_on_delay_time",
+              "type": "number",
+              "label": {
+                "en": "Duration (seconds)",
+                "it": "Durata (secondi)"
+              },
+              "value": 28,
+              "min": 0,
+              "max": 3599.5,
+              "step": 0.5
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Inching Settings",
+            "it": "Impostazioni di Inching"
+          },
+          "children": [
+            {
+              "id": "inching_enabled",
+              "type": "checkbox",
+              "value": false,
+              "label": {
+                "en": "Enable Inching",
+                "it": "Abilita Inching"
+              },
+              "hint": {
+                "en": "Automatically turn off/on after a set time.",
+                "it": "Spegne/accende automaticamente dopo un tempo impostato."
+              }
+            },
+            {
+              "id": "inching_time",
+              "type": "number",
+              "label": {
+                "en": "Inching time (seconds)",
+                "it": "Tempo di Inching (secondi)"
+              },
+              "value": 1,
+              "min": 0.5,
+              "max": 3599.5,
+              "step": 0.5
+            },
+            {
+              "id": "inching_mode",
+              "type": "dropdown",
+              "label": {
+                "en": "Status",
+                "it": "Stato"
+              },
+              "hint": {
+                "en": "Choose whether to turn on or off after the set time.",
+                "it": "Scegli se accendere o spegnere dopo il tempo impostato."
+              },
+              "value": "on",
+              "values": [
+                {
+                  "id": "on",
+                  "label": {
+                    "en": "Auto-On",
+                    "it": "Auto-acceso"
+                  }
+                },
+                {
+                  "id": "off",
+                  "label": {
+                    "en": "Auto-Off",
+                    "it": "Auto-spento"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "firmwareUpdates": {
+        "updates": [
+          {
+            "changelog": {
+              "en": "Update firmware to version 1.0.8",
+              "it": "Aggiornamento firmware alla versione 1.0.8"
+            },
+            "device": {
+              "manufacturerName": [
+                "SONOFF"
+              ],
+              "productId": [
+                "ZBMINIR2"
+              ]
+            },
+            "files": [
+              {
+                "fileVersion": 4104,
+                "imageType": 8,
+                "manufacturerCode": 4742,
+                "size": 277180,
+                "name": "zbminir2_v1.0.8.ota",
+                "integrity": "sha512:051912851dffed4b49d3caece8d67b0fec9987dcbdf4d6db45c4e23f4ea0c9be867491758af12f153bc9672d4205129a9270be79e781d150734be295c44971bf"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "capabilities": {

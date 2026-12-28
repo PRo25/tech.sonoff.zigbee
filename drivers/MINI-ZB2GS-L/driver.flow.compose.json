@@ -17,7 +17,7 @@
         "nl": "Enkele klik"
       },
       "hint": {
-        "en": "This trigger fires when the physical switch is pressed and the 'Detach Relay' setting is enabled.",
+        "en": "This trigger fires when the physical switch is pressed and the 'Detach switch' setting is enabled.",
         "it": "Questo trigger si attiva quando viene premuto l'interruttore fisico e l'impostazione 'Stacca Relè' è abilitata.",
         "nl": "Deze trigger wordt geactiveerd wanneer de fysieke schakelaar wordt ingedrukt en de instelling 'Relais ontkoppelen' is ingeschakeld.",
         "da": "Denne trigger aktiveres, når der trykkes på den fysiske kontakt, og indstillingen 'Frakobl relæ' er aktiveret.",
