@@ -32,6 +32,17 @@ class SonoffZigbeeApp extends Homey.App {
         await args.device.setCapabilityValue('onoff', newValue);
         return true;
       });
+
+    for (const [cardId, state] of [
+      ['MINI-ZBRBS:open', 'up'],
+      ['MINI-ZBRBS:stop', 'stop'],
+      ['MINI-ZBRBS:close', 'down'],
+    ]) {
+      this.homey.flow.getActionCard(cardId).registerRunListener(async args => {
+        await args.device.executeStateControl(state);
+        return true;
+      });
+    }
   }
 }
 

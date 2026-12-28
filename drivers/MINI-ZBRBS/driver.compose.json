@@ -1,0 +1,82 @@
+{
+  "id": "MINI-ZBRBS",
+  "name": {
+    "en": "SONOFF MINI-ZBRBS Roller Shutter",
+    "nl": "SONOFF MINI-ZBRBS rolluikschakelaar",
+    "da": "SONOFF MINI-ZBRBS rulleskoddekontakt",
+    "de": "SONOFF MINI-ZBRBS Rollladenschalter",
+    "es": "Interruptor de persiana SONOFF MINI-ZBRBS",
+    "fr": "Interrupteur de volet roulant SONOFF MINI-ZBRBS",
+    "it": "Interruttore tapparella SONOFF MINI-ZBRBS",
+    "ko": "SONOFF MINI-ZBRBS 롤러 셔터 스위치",
+    "no": "SONOFF MINI-ZBRBS rullegard bryter",
+    "pl": "Sterownik rolety SONOFF MINI-ZBRBS",
+    "ru": "Выключатель роллет SONOFF MINI-ZBRBS",
+    "sv": "SONOFF MINI-ZBRBS rulljalusibrytare"
+  },
+  "class": "windowcoverings",
+  "capabilities": [
+    "windowcoverings_set"
+  ],
+  "capabilitiesOptions": {
+    "windowcoverings_set": {
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "windowcoverings_state": {
+      "values": [
+        { "id": "up", "title": { "en": "Open", "nl": "Open", "da": "Åbn", "de": "Öffnen", "es": "Abrir", "fr": "Ouvrir", "it": "Apri", "ko": "열기", "no": "Åpne", "pl": "Otwórz", "ru": "Открыть", "sv": "Öppna" } },
+        { "id": "idle", "title": { "en": "Stop", "nl": "Stop", "da": "Stop", "de": "Stopp", "es": "Detener", "fr": "Arrêter", "it": "Stop", "ko": "정지", "no": "Stopp", "pl": "Stop", "ru": "Стоп", "sv": "Stoppa" } },
+        { "id": "down", "title": { "en": "Close", "nl": "Sluiten", "da": "Luk", "de": "Schließen", "es": "Cerrar", "fr": "Fermer", "it": "Chiudi", "ko": "닫기", "no": "Lukk", "pl": "Zamknij", "ru": "Закрыть", "sv": "Stäng" } }
+      ]
+    }
+  },
+  "icon": "{{driverAssetsPath}}/icon.svg",
+  "zigbee": {
+    "manufacturerName": [
+      "SONOFF"
+    ],
+    "productId": [
+      "MINI-ZBRBS"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          3,
+          4,
+          5,
+          7,
+          258,
+          2821,
+          64529,
+          64599
+        ],
+        "bindings": [
+          258
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/learn.svg",
+      "instruction": {
+        "en": "Hold the button on the back for about 5 seconds, or press one of the two switch inputs five times rapidly.",
+        "nl": "Houd de knop aan de achterkant ongeveer 5 seconden ingedrukt, of druk vijf keer snel op een van de twee schakelaaringangen.",
+        "da": "Hold knappen på bagsiden nede i ca. 5 sekunder, eller tryk hurtigt fem gange på en af de to kontaktindgange.",
+        "de": "Halte die Taste auf der Rückseite etwa 5 Sekunden gedrückt oder drücke schnell fünfmal einen der beiden Schaltereingänge.",
+        "es": "Mantén pulsado el botón trasero unos 5 segundos o pulsa rápidamente cinco veces una de las dos entradas del interruptor.",
+        "fr": "Maintenez le bouton arrière environ 5 secondes, ou appuyez rapidement cinq fois sur l'une des deux entrées d'interrupteur.",
+        "it": "Tieni premuto il pulsante posteriore per circa 5 secondi oppure premi rapidamente cinque volte uno dei due ingressi dell'interruttore.",
+        "ko": "뒷면 버튼을 약 5초간 누르거나 두 스위치 입력 중 하나를 빠르게 5회 누르세요.",
+        "no": "Hold knappen på baksiden inne i omtrent 5 sekunder, eller trykk raskt fem ganger på en av de to bryterinngangene.",
+        "pl": "Przytrzymaj tylny przycisk przez około 5 sekund lub szybko naciśnij pięć razy jedno z dwóch wejść przełącznika.",
+        "ru": "Удерживайте кнопку сзади около 5 секунд или быстро нажмите пять раз на один из двух входов выключателя.",
+        "sv": "Håll knappen på baksidan intryckt i cirka 5 sekunder eller tryck snabbt fem gånger på en av de två strömbrytaringångarna."
+      }
+    }
+  },
+  "$extends": [
+    "defaults"
+  ]
+}

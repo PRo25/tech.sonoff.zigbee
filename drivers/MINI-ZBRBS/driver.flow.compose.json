@@ -1,0 +1,55 @@
+{
+  "actions": [
+    {
+      "id": "MINI-ZBRBS:open",
+      "title": {
+        "en": "Open",
+        "nl": "Open",
+        "da": "Åbn",
+        "de": "Öffnen",
+        "es": "Abrir",
+        "fr": "Ouvrir",
+        "it": "Apri",
+        "ko": "열기",
+        "no": "Åpne",
+        "pl": "Otwórz",
+        "ru": "Открыть",
+        "sv": "Öppna"
+      }
+    },
+    {
+      "id": "MINI-ZBRBS:stop",
+      "title": {
+        "en": "Stop",
+        "nl": "Stop",
+        "da": "Stop",
+        "de": "Stopp",
+        "es": "Detener",
+        "fr": "Arrêter",
+        "it": "Stop",
+        "ko": "정지",
+        "no": "Stopp",
+        "pl": "Stop",
+        "ru": "Стоп",
+        "sv": "Stoppa"
+      }
+    },
+    {
+      "id": "MINI-ZBRBS:close",
+      "title": {
+        "en": "Close",
+        "nl": "Sluiten",
+        "da": "Luk",
+        "de": "Schließen",
+        "es": "Cerrar",
+        "fr": "Fermer",
+        "it": "Chiudi",
+        "ko": "닫기",
+        "no": "Lukk",
+        "pl": "Zamknij",
+        "ru": "Закрыть",
+        "sv": "Stäng"
+      }
+    }
+  ]
+}

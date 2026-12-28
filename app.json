@@ -112,6 +112,78 @@
             ]
           }
         ]
+      },
+      {
+        "id": "MINI-ZBRBS:open",
+        "title": {
+          "en": "Open",
+          "nl": "Open",
+          "da": "Åbn",
+          "de": "Öffnen",
+          "es": "Abrir",
+          "fr": "Ouvrir",
+          "it": "Apri",
+          "ko": "열기",
+          "no": "Åpne",
+          "pl": "Otwórz",
+          "ru": "Открыть",
+          "sv": "Öppna"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=MINI-ZBRBS"
+          }
+        ]
+      },
+      {
+        "id": "MINI-ZBRBS:stop",
+        "title": {
+          "en": "Stop",
+          "nl": "Stop",
+          "da": "Stop",
+          "de": "Stopp",
+          "es": "Detener",
+          "fr": "Arrêter",
+          "it": "Stop",
+          "ko": "정지",
+          "no": "Stopp",
+          "pl": "Stop",
+          "ru": "Стоп",
+          "sv": "Stoppa"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=MINI-ZBRBS"
+          }
+        ]
+      },
+      {
+        "id": "MINI-ZBRBS:close",
+        "title": {
+          "en": "Close",
+          "nl": "Sluiten",
+          "da": "Luk",
+          "de": "Schließen",
+          "es": "Cerrar",
+          "fr": "Fermer",
+          "it": "Chiudi",
+          "ko": "닫기",
+          "no": "Lukk",
+          "pl": "Zamknij",
+          "ru": "Закрыть",
+          "sv": "Stäng"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=MINI-ZBRBS"
+          }
+        ]
       }
     ],
     "triggers": [
@@ -1664,6 +1736,587 @@
               "step": 0.5
             }
           ]
+        }
+      ]
+    },
+    {
+      "platforms": [
+        "local",
+        "cloud"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "large": "/drivers/MINI-ZBRBS/assets/images/large.png",
+        "small": "/drivers/MINI-ZBRBS/assets/images/small.png"
+      },
+      "id": "MINI-ZBRBS",
+      "name": {
+        "en": "SONOFF MINI-ZBRBS Roller Shutter",
+        "nl": "SONOFF MINI-ZBRBS rolluikschakelaar",
+        "da": "SONOFF MINI-ZBRBS rulleskoddekontakt",
+        "de": "SONOFF MINI-ZBRBS Rollladenschalter",
+        "es": "Interruptor de persiana SONOFF MINI-ZBRBS",
+        "fr": "Interrupteur de volet roulant SONOFF MINI-ZBRBS",
+        "it": "Interruttore tapparella SONOFF MINI-ZBRBS",
+        "ko": "SONOFF MINI-ZBRBS 롤러 셔터 스위치",
+        "no": "SONOFF MINI-ZBRBS rullegard bryter",
+        "pl": "Sterownik rolety SONOFF MINI-ZBRBS",
+        "ru": "Выключатель роллет SONOFF MINI-ZBRBS",
+        "sv": "SONOFF MINI-ZBRBS rulljalusibrytare"
+      },
+      "class": "windowcoverings",
+      "capabilities": [
+        "windowcoverings_set"
+      ],
+      "capabilitiesOptions": {
+        "windowcoverings_set": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        "windowcoverings_state": {
+          "values": [
+            {
+              "id": "up",
+              "title": {
+                "en": "Open",
+                "nl": "Open",
+                "da": "Åbn",
+                "de": "Öffnen",
+                "es": "Abrir",
+                "fr": "Ouvrir",
+                "it": "Apri",
+                "ko": "열기",
+                "no": "Åpne",
+                "pl": "Otwórz",
+                "ru": "Открыть",
+                "sv": "Öppna"
+              }
+            },
+            {
+              "id": "idle",
+              "title": {
+                "en": "Stop",
+                "nl": "Stop",
+                "da": "Stop",
+                "de": "Stopp",
+                "es": "Detener",
+                "fr": "Arrêter",
+                "it": "Stop",
+                "ko": "정지",
+                "no": "Stopp",
+                "pl": "Stop",
+                "ru": "Стоп",
+                "sv": "Stoppa"
+              }
+            },
+            {
+              "id": "down",
+              "title": {
+                "en": "Close",
+                "nl": "Sluiten",
+                "da": "Luk",
+                "de": "Schließen",
+                "es": "Cerrar",
+                "fr": "Fermer",
+                "it": "Chiudi",
+                "ko": "닫기",
+                "no": "Lukk",
+                "pl": "Zamknij",
+                "ru": "Закрыть",
+                "sv": "Stäng"
+              }
+            }
+          ]
+        }
+      },
+      "icon": "/drivers/MINI-ZBRBS/assets/icon.svg",
+      "zigbee": {
+        "manufacturerName": [
+          "SONOFF"
+        ],
+        "productId": [
+          "MINI-ZBRBS"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              3,
+              4,
+              5,
+              7,
+              258,
+              2821,
+              64529,
+              64599
+            ],
+            "bindings": [
+              258
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/MINI-ZBRBS/assets/learn.svg",
+          "instruction": {
+            "en": "Hold the button on the back for about 5 seconds, or press one of the two switch inputs five times rapidly.",
+            "nl": "Houd de knop aan de achterkant ongeveer 5 seconden ingedrukt, of druk vijf keer snel op een van de twee schakelaaringangen.",
+            "da": "Hold knappen på bagsiden nede i ca. 5 sekunder, eller tryk hurtigt fem gange på en af de to kontaktindgange.",
+            "de": "Halte die Taste auf der Rückseite etwa 5 Sekunden gedrückt oder drücke schnell fünfmal einen der beiden Schaltereingänge.",
+            "es": "Mantén pulsado el botón trasero unos 5 segundos o pulsa rápidamente cinco veces una de las dos entradas del interruptor.",
+            "fr": "Maintenez le bouton arrière environ 5 secondes, ou appuyez rapidement cinq fois sur l'une des deux entrées d'interrupteur.",
+            "it": "Tieni premuto il pulsante posteriore per circa 5 secondi oppure premi rapidamente cinque volte uno dei due ingressi dell'interruttore.",
+            "ko": "뒷면 버튼을 약 5초간 누르거나 두 스위치 입력 중 하나를 빠르게 5회 누르세요.",
+            "no": "Hold knappen på baksiden inne i omtrent 5 sekunder, eller trykk raskt fem ganger på en av de to bryterinngangene.",
+            "pl": "Przytrzymaj tylny przycisk przez około 5 sekund lub szybko naciśnij pięć razy jedno z dwóch wejść przełącznika.",
+            "ru": "Удерживайте кнопку сзади около 5 секунд или быстро нажмите пять раз на один из двух входов выключателя.",
+            "sv": "Håll knappen på baksidan intryckt i cirka 5 sekunder eller tryck snabbt fem gånger på en av de två strömbrytaringångarna."
+          }
+        }
+      },
+      "settings": [
+        {
+          "id": "state_control",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "State control",
+            "nl": "Statusbesturing",
+            "da": "Tilstandsstyring",
+            "de": "Statussteuerung",
+            "es": "Control de estado",
+            "fr": "Contrôle d'état",
+            "it": "Controllo stato",
+            "ko": "상태 제어",
+            "no": "Tilstandsstyring",
+            "pl": "Sterowanie stanem",
+            "ru": "Управление состоянием",
+            "sv": "Tillståndskontroll"
+          },
+          "hint": {
+            "en": "When enabled, Open/Stop/Close controls are shown in addition to percentage control. Some external integrations (e.g. Alexa) may not recognize the device when enabled.",
+            "nl": "Wanneer ingeschakeld, worden Open/Stop/Sluiten-besturingen naast percentagebesturing getoond. Sommige externe integraties (bijv. Alexa) herkennen het apparaat mogelijk niet wanneer ingeschakeld.",
+            "da": "Når aktiveret, vises Åbn/Stop/Luk-kontroller ud over procentstyring. Nogle eksterne integrationer (f.eks. Alexa) genkender muligvis ikke enheden, når den er aktiveret.",
+            "de": "Wenn aktiviert, werden Öffnen/Stopp/Schließen-Steuerungen zusätzlich zur Prozentsteuerung angezeigt. Einige externe Integrationen (z. B. Alexa) erkennen das Gerät möglicherweise nicht, wenn es aktiviert ist.",
+            "es": "Cuando está activado, se muestran los controles Abrir/Detener/Cerrar además del control por porcentaje. Algunas integraciones externas (p. ej. Alexa) pueden no reconocer el dispositivo.",
+            "fr": "Lorsque cette option est activée, les commandes Ouvrir/Arrêter/Fermer s'affichent en plus du contrôle par pourcentage. Certaines intégrations externes (par exemple Alexa) peuvent ne pas reconnaître l'appareil.",
+            "it": "Quando è abilitato, i controlli Apri/Stop/Chiudi vengono mostrati oltre al controllo percentuale. Alcune integrazioni esterne (ad es. Alexa) potrebbero non riconoscere il dispositivo.",
+            "ko": "활성화하면 퍼센트 제어 외에 열기/정지/닫기 컨트롤이 표시됩니다. 일부 외부 연동(예: Alexa)은 활성화 시 장치를 인식하지 못할 수 있습니다.",
+            "no": "Når aktivert, vises Åpne/Stopp/Lukk-kontroller i tillegg til prosentstyring. Enkelte eksterne integrasjoner (f.eks. Alexa) gjenkjenner kanskje ikke enheten når dette er aktivert.",
+            "pl": "Po włączeniu oprócz sterowania procentowego są pokazane przyciski Otwórz/Stop/Zamknij. Niektóre integracje zewnętrzne (np. Alexa) mogą nie rozpoznawać urządzenia, gdy opcja jest włączona.",
+            "ru": "Когда включено, помимо процентного управления отображаются элементы Открыть/Стоп/Закрыть. Некоторые внешние интеграции (например, Alexa) могут не распознавать устройство.",
+            "sv": "När aktiverad visas Öppna/Stoppa/Stäng-kontroller utöver procentstyrning. Vissa externa integrationer (t.ex. Alexa) kanske inte känner igen enheten när den är aktiverad."
+          }
+        },
+        {
+          "id": "invert_position",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Invert position",
+            "nl": "Positie omkeren",
+            "da": "Vend position",
+            "de": "Position umkehren",
+            "es": "Invertir posición",
+            "fr": "Inverser la position",
+            "it": "Inverti posizione",
+            "ko": "위치 반전",
+            "no": "Inverter posisjon",
+            "pl": "Odwróć pozycję",
+            "ru": "Инвертировать положение",
+            "sv": "Invertera position"
+          },
+          "hint": {
+            "en": "Changes how the reported and requested motor position maps to open and closed.",
+            "nl": "Wijzigt hoe de gemelde en gewenste motorpositie wordt vertaald naar open en gesloten.",
+            "da": "Ændrer hvordan rapporteret og ønsket motorposition svarer til åben og lukket.",
+            "de": "Ändert die Zuordnung der gemeldeten und gewünschten Motorposition zu offen und geschlossen.",
+            "es": "Cambia cómo se asignan las posiciones informadas y solicitadas a abierto y cerrado.",
+            "fr": "Modifie la correspondance entre la position du moteur et les états ouvert et fermé.",
+            "it": "Modifica la corrispondenza tra la posizione del motore e gli stati aperto e chiuso.",
+            "ko": "보고 및 요청된 모터 위치가 열림 및 닫힘에 대응되는 방식을 바꿉니다.",
+            "no": "Endrer hvordan rapportert og ønsket motorposisjon tilsvarer åpen og lukket.",
+            "pl": "Zmienia mapowanie zgłaszanej i żądanej pozycji silnika na otwarcie i zamknięcie.",
+            "ru": "Меняет соответствие положения двигателя состояниям «открыто» и «закрыто».",
+            "sv": "Ändrar hur rapporterad och begärd motorposition motsvarar öppet och stängt."
+          }
+        },
+        {
+          "id": "calibration_action",
+          "type": "dropdown",
+          "value": "none",
+          "label": {
+            "en": "Motor calibration",
+            "nl": "Motorreiskalibratie",
+            "da": "Motorløbskalibrering",
+            "de": "Motorkalibrierung",
+            "es": "Calibración del recorrido del motor",
+            "fr": "Calibration du parcours du moteur",
+            "it": "Calibrazione corsa motore",
+            "ko": "모터 이동 보정",
+            "no": "Kalibrering av motorløp",
+            "pl": "Kalibracja skoku silnika",
+            "ru": "Калибровка хода двигателя",
+            "sv": "Kalibrering av motorväg"
+          },
+          "values": [
+            {
+              "id": "none",
+              "label": {
+                "en": "(no action)",
+                "nl": "(geen actie)",
+                "da": "(ingen handling)",
+                "de": "(keine Aktion)",
+                "es": "(sin acción)",
+                "fr": "(aucune action)",
+                "it": "(nessuna azione)",
+                "ko": "(동작 없음)",
+                "no": "(ingen handling)",
+                "pl": "(brak działania)",
+                "ru": "(нет действия)",
+                "sv": "(ingen åtgärd)"
+              }
+            },
+            {
+              "id": "start_automatic",
+              "label": {
+                "en": "Start automatic calibration",
+                "nl": "Start automatische kalibratie",
+                "da": "Start automatisk kalibrering",
+                "de": "Automatische Kalibrierung starten",
+                "es": "Iniciar calibración automática",
+                "fr": "Démarrer la calibration automatique",
+                "it": "Avvia calibrazione automatica",
+                "ko": "자동 보정 시작",
+                "no": "Start automatisk kalibrering",
+                "pl": "Rozpocznij automatyczną kalibrację",
+                "ru": "Запустить автоматическую калибровку",
+                "sv": "Starta automatisk kalibrering"
+              }
+            },
+            {
+              "id": "start_manual",
+              "label": {
+                "en": "Start manual calibration",
+                "nl": "Start handmatige kalibratie",
+                "da": "Start manuel kalibrering",
+                "de": "Manuelle Kalibrierung starten",
+                "es": "Iniciar calibración manual",
+                "fr": "Démarrer la calibration manuelle",
+                "it": "Avvia calibrazione manuale",
+                "ko": "수동 보정 시작",
+                "no": "Start manuell kalibrering",
+                "pl": "Rozpocznij ręczną kalibrację",
+                "ru": "Запустить ручную калибровку",
+                "sv": "Starta manuell kalibrering"
+              }
+            },
+            {
+              "id": "manual_2_fully_opened",
+              "label": {
+                "en": "Manual: mark fully opened",
+                "nl": "Handmatig: volledig open markeren",
+                "da": "Manuelt: marker helt åben",
+                "de": "Manuell: vollständig geöffnet markieren",
+                "es": "Manual: marcar completamente abierto",
+                "fr": "Manuel : marquer entièrement ouvert",
+                "it": "Manuale: segna completamente aperto",
+                "ko": "수동: 완전히 열린 상태로 표시",
+                "no": "Manuelt: merk helt åpen",
+                "pl": "Ręcznie: oznacz całkowicie otwartą",
+                "ru": "Вручную: отметить полностью открытым",
+                "sv": "Manuell: markera helt öppet"
+              }
+            },
+            {
+              "id": "manual_3_fully_closed",
+              "label": {
+                "en": "Manual: mark fully closed",
+                "nl": "Handmatig: volledig gesloten markeren",
+                "da": "Manuelt: marker helt lukket",
+                "de": "Manuell: vollständig geschlossen markieren",
+                "es": "Manual: marcar completamente cerrado",
+                "fr": "Manuel : marquer entièrement fermé",
+                "it": "Manuale: segna completamente chiuso",
+                "ko": "수동: 완전히 닫힌 상태로 표시",
+                "no": "Manuelt: merk helt lukket",
+                "pl": "Ręcznie: oznacz całkowicie zamkniętą",
+                "ru": "Вручную: отметить полностью закрытым",
+                "sv": "Manuell: markera helt stängt"
+              }
+            },
+            {
+              "id": "clear",
+              "label": {
+                "en": "Clear calibration",
+                "nl": "Kalibratie wissen",
+                "da": "Ryd kalibrering",
+                "de": "Kalibrierung löschen",
+                "es": "Borrar calibración",
+                "fr": "Effacer la calibration",
+                "it": "Cancella calibrazione",
+                "ko": "보정 지우기",
+                "no": "Fjern kalibrering",
+                "pl": "Usuń kalibrację",
+                "ru": "Очистить калибровку",
+                "sv": "Rensa kalibrering"
+              }
+            }
+          ],
+          "hint": {
+            "en": "Choose a calibration action and save. The setting automatically resets to '(no action)' afterwards.",
+            "nl": "Kies een kalibratieactie en sla op. De instelling wordt daarna automatisch teruggezet op '(geen actie)'.",
+            "da": "Vælg en kalibreringshandling og gem. Indstillingen nulstilles derefter automatisk til '(ingen handling)'.",
+            "de": "Kalibrierungsaktion auswählen und speichern. Die Einstellung wird danach automatisch auf '(keine Aktion)' zurückgesetzt.",
+            "es": "Elige una acción de calibración y guarda. La configuración vuelve automáticamente a '(sin acción)'.",
+            "fr": "Choisissez une action de calibration et enregistrer. Le réglage revient automatiquement à '(aucune action)'.",
+            "it": "Scegli un'azione di calibrazione e salva. L'impostazione torna automaticamente su '(nessuna azione)'.",
+            "ko": "보정 동작을 선택하고 저장하세요. 설정은 저장 후 자동으로 '(동작 없음)'으로 초기화됩니다.",
+            "no": "Velg en kalibreringshandling og lagre. Innstillingene tilbakestilles automatisk til '(ingen handling)'.",
+            "pl": "Wybierz działanie kalibracji i zapisz. Ustawienie zostanie następnie zresetowane do '(brak działania)'.",
+            "ru": "Выберите действие калибровки и сохраните. Затем настройка автоматически сбрасывается на '(нет действия)'.",
+            "sv": "Välj kalibreringsåtgärd och spara. Inställningen återställs automatiskt till '(ingen åtgärd)'."
+          }
+        },
+        {
+          "id": "calibration_status",
+          "type": "label",
+          "value": "Unknown",
+          "label": {
+            "en": "Motor calibration status",
+            "nl": "Motorcalibratiestatus",
+            "da": "Motorcalibreringsstatus",
+            "de": "Motor-Kalibrierungsstatus",
+            "es": "Estado de calibración del motor",
+            "fr": "État de calibration du moteur",
+            "it": "Stato calibrazione motore",
+            "ko": "모터 보정 상태",
+            "no": "Kalibreringsstatus for motor",
+            "pl": "Stan kalibracji silnika",
+            "ru": "Состояние калибровки двигателя",
+            "sv": "Kalibreringsstatus för motor"
+          },
+          "hint": {
+            "en": "Position control requires calibrated motor limits. Zero or unavailable open/closed limits are treated as uncalibrated.",
+            "nl": "Positieregeling vereist gekalibreerde motorgrenzen. Nul of ontbrekende open-/dichtgrenzen gelden als niet gekalibreerd.",
+            "da": "Positionsstyring kræver kalibrerede motorgrænser. Nul eller manglende grænser betyder ikke kalibreret.",
+            "de": "Die Positionssteuerung benötigt kalibrierte Motorgrenzen. Null- oder fehlende Grenzen gelten als nicht kalibriert.",
+            "es": "El control de posición requiere límites de motor calibrados. Los límites abiertos/cerrados en cero o no disponibles se consideran sin calibrar.",
+            "fr": "Le contrôle de position nécessite des limites moteur calibrées. Des limites ouvertes/fermées nulles ou absentes sont considérées comme non calibrées.",
+            "it": "Il controllo della posizione richiede limiti motore calibrati. Limiti aperti/chiusi nulli o non disponibili sono considerati non calibrati.",
+            "ko": "위치 제어에는 모터 한계 보정이 필요합니다. 열림/닫힘 한계가 0이거나 없으면 미보정으로 표시됩니다.",
+            "no": "Posisjonsstyring krever kalibrerte motorgrenser. Null eller manglende åpne-/lukkegrenser regnes som ukalibrert.",
+            "pl": "Sterowanie pozycją wymaga skalibrowanych zakresów silnika. Zerowe lub niedostępne limity oznaczają brak kalibracji.",
+            "ru": "Для управления положением нужны откалиброванные пределы двигателя. Нулевые или отсутствующие пределы считаются нескалиброванными.",
+            "sv": "Positionsstyrning kräver kalibrerade motorgränser. Noll eller saknade öppna-/stänggränser räknas som okalibrerade."
+          }
+        },
+        {
+          "id": "window_covering_mode",
+          "type": "dropdown",
+          "value": "normal",
+          "label": {
+            "en": "Motor direction mode",
+            "nl": "Motorstand",
+            "da": "Motortilstand",
+            "de": "Motorrichtung",
+            "es": "Modo de dirección del motor",
+            "fr": "Sens du moteur",
+            "it": "Modalità direzione motore",
+            "ko": "모터 방향 모드",
+            "no": "Motorkobling",
+            "pl": "Kierunek silnika",
+            "ru": "Направление двигателя",
+            "sv": "Motorriktning"
+          },
+          "values": [
+            {
+              "id": "normal",
+              "label": {
+                "en": "Normal",
+                "nl": "Normaal",
+                "da": "Normal",
+                "de": "Normal",
+                "es": "Normal",
+                "fr": "Normal",
+                "it": "Normale",
+                "ko": "기본",
+                "no": "Normal",
+                "pl": "Normalny",
+                "ru": "Обычный",
+                "sv": "Normal"
+              }
+            },
+            {
+              "id": "reverse_motor_direction",
+              "label": {
+                "en": "Reverse",
+                "nl": "Omkeren",
+                "da": "Vend",
+                "de": "Umkehren",
+                "es": "Invertir",
+                "fr": "Inverser",
+                "it": "Inverti",
+                "ko": "반전",
+                "no": "Inverter",
+                "pl": "Odwróć",
+                "ru": "Обратить",
+                "sv": "Vänd"
+              }
+            }
+          ],
+          "hint": {
+            "en": "Normal or reverses the motor commands for opening and closing.",
+            "nl": "Normaal of keert de motorcommando's voor openen en sluiten om.",
+            "da": "Normal eller vender motorkommandoerne for åbning og lukning.",
+            "de": "Normal oder kehrt die Motorbefehle zum Öffnen und Schließen um.",
+            "es": "Normal o invierte las órdenes del motor para abrir y cerrar.",
+            "fr": "Normal ou inverse les commandes du moteur pour ouvrir et fermer.",
+            "it": "Normale oppure inverte i comandi del motore per aprire e chiudere.",
+            "ko": "열기 및 닫기 모터 명령을 정상 또는 반전합니다.",
+            "no": "Normal eller reverserer motorkommandoene for åpning og lukking.",
+            "pl": "Normalny lub odwraca polecenia silnika do otwierania i zamykania.",
+            "ru": "Обычный режим или реверс команд двигателя для открытия и закрытия.",
+            "sv": "Normal eller vänder motorkommandona för öppning och stängning."
+          }
+        },
+        {
+          "id": "external_trigger_mode",
+          "type": "dropdown",
+          "value": "edge",
+          "label": {
+            "en": "External trigger mode (local only)",
+            "nl": "Externe triggermodus (alleen lokaal)",
+            "da": "Ekstern udløsertilstand (kun lokalt)",
+            "de": "Externer Auslösemodus (nur lokal)",
+            "es": "Modo de activación externa (solo local)",
+            "fr": "Mode de déclenchement externe (local uniquement)",
+            "it": "Modalità trigger esterno (solo locale)",
+            "ko": "외부 트리거 모드(로컬 전용)",
+            "no": "Ekstern utløsermodus (kun lokalt)",
+            "pl": "Tryb wyzwalania zewnętrznego (lokalny)",
+            "ru": "Режим внешнего триггера (локально)",
+            "sv": "Externt utlösarläge (endast lokalt)"
+          },
+          "values": [
+            {
+              "id": "edge",
+              "label": {
+                "en": "Edge",
+                "nl": "Rand",
+                "da": "Kant",
+                "de": "Flanke",
+                "es": "Flanco",
+                "fr": "Front",
+                "it": "Fronte",
+                "ko": "에지",
+                "no": "Flanke",
+                "pl": "Zbocze",
+                "ru": "Фронт",
+                "sv": "Flank"
+              }
+            },
+            {
+              "id": "pulse",
+              "label": {
+                "en": "Pulse",
+                "nl": "Puls",
+                "da": "Impuls",
+                "de": "Impuls",
+                "es": "Pulso",
+                "fr": "Impulsion",
+                "it": "Impulso",
+                "ko": "펄스",
+                "no": "Puls",
+                "pl": "Impuls",
+                "ru": "Импульс",
+                "sv": "Puls"
+              }
+            },
+            {
+              "id": "following_off",
+              "label": {
+                "en": "Following (off)",
+                "nl": "Volgend (uit)",
+                "da": "Følgende (fra)",
+                "de": "Folgend (aus)",
+                "es": "Seguidor (apagado)",
+                "fr": "Suiveur (arrêt)",
+                "it": "Segui (spento)",
+                "ko": "연동 (꺼짐)",
+                "no": "Følgende (av)",
+                "pl": "Podążający (wyłączony)",
+                "ru": "Следящий (выкл.)",
+                "sv": "Följande (av)"
+              }
+            },
+            {
+              "id": "following_on",
+              "label": {
+                "en": "Following (on)",
+                "nl": "Volgend (aan)",
+                "da": "Følgende (til)",
+                "de": "Folgend (ein)",
+                "es": "Seguidor (encendido)",
+                "fr": "Suiveur (marche)",
+                "it": "Segui (acceso)",
+                "ko": "연동 (켜짐)",
+                "no": "Følgende (på)",
+                "pl": "Podążający (włączony)",
+                "ru": "Следящий (вкл.)",
+                "sv": "Följande (på)"
+              }
+            }
+          ],
+          "hint": {
+            "en": "Experimental and stored locally only. The matching vendor attribute is not defined in this app, so this setting is not sent to the device.",
+            "nl": "Experimenteel en alleen lokaal opgeslagen. Het bijbehorende fabrikantattribuut is niet in deze app gedefinieerd en wordt niet naar het apparaat gestuurd.",
+            "da": "Eksperimentel og kun gemt lokalt. Den tilsvarende producentattribut er ikke defineret i appen og sendes ikke til enheden.",
+            "de": "Experimentell und nur lokal gespeichert. Das zugehörige Herstellerattribut ist in dieser App nicht definiert und wird nicht an das Gerät gesendet.",
+            "es": "Experimental y guardado solo localmente. El atributo correspondiente no está definido en esta app y no se envía al dispositivo.",
+            "fr": "Expérimental et stocké localement uniquement. L'attribut correspondant n'est pas défini dans l'app et n'est pas envoyé à l'appareil.",
+            "it": "Sperimentale e salvata solo localmente. L'attributo corrispondente non è definito nell'app e non viene inviato al dispositivo.",
+            "ko": "실험적 설정이며 로컬에만 저장됩니다. 해당 제조사 속성이 앱에 정의되지 않아 장치로 전송되지 않습니다.",
+            "no": "Eksperimentell og lagres bare lokalt. Den tilsvarende produsentattributten er ikke definert i appen og sendes ikke til enheten.",
+            "pl": "Eksperymentalne ustawienie przechowywane tylko lokalnie. Odpowiedni atrybut producenta nie jest zdefiniowany i nie jest wysyłany do urządzenia.",
+            "ru": "Экспериментальная настройка хранится только локально. Соответствующий атрибут производителя не определён и не отправляется устройству.",
+            "sv": "Experimentell inställning som endast sparas lokalt. Motsvarande tillverkarattribut är inte definierat och skickas inte till enheten."
+          }
+        },
+        {
+          "id": "single_switch_mode",
+          "type": "checkbox",
+          "value": false,
+          "label": {
+            "en": "Single switch mode (local only)",
+            "nl": "Enkele schakelaarmodus (alleen lokaal)",
+            "da": "Enkelt kontakttryk (kun lokalt)",
+            "de": "Einzelschaltermodus (nur lokal)",
+            "es": "Modo de interruptor único (solo local)",
+            "fr": "Mode interrupteur unique (local uniquement)",
+            "it": "Modalità interruttore singolo (solo locale)",
+            "ko": "단일 스위치 모드(로컬 전용)",
+            "no": "Enkeltbrytermodus (kun lokalt)",
+            "pl": "Tryb pojedynczego przełącznika (lokalny)",
+            "ru": "Режим одиночного выключателя (локально)",
+            "sv": "Enkelbrytarläge (endast lokalt)"
+          },
+          "hint": {
+            "en": "Experimental and stored locally only. The switchActions attribute is not defined in this app, so this setting is not sent to the device.",
+            "nl": "Experimenteel en alleen lokaal opgeslagen. Het attribuut switchActions is niet in deze app gedefinieerd en wordt niet naar het apparaat gestuurd.",
+            "da": "Eksperimentel og kun gemt lokalt. Attributten switchActions er ikke defineret i appen og sendes ikke til enheden.",
+            "de": "Experimentell und nur lokal gespeichert. Das Attribut switchActions ist in dieser App nicht definiert und wird nicht an das Gerät gesendet.",
+            "es": "Experimental y guardado solo localmente. El atributo switchActions no está definido en esta app y no se envía al dispositivo.",
+            "fr": "Expérimental et stocké localement uniquement. L'attribut switchActions n'est pas défini dans l'app et n'est pas envoyé à l'appareil.",
+            "it": "Sperimentale e salvata solo localmente. L'attributo switchActions non è definito nell'app e non viene inviato al dispositivo.",
+            "ko": "실험적 설정이며 로컬에만 저장됩니다. switchActions 속성이 앱에 정의되지 않아 장치로 전송되지 않습니다.",
+            "no": "Eksperimentell og lagres bare lokalt. Attributten switchActions er ikke definert i appen og sendes ikke til enheten.",
+            "pl": "Eksperymentalne ustawienie przechowywane tylko lokalnie. Atrybut switchActions nie jest zdefiniowany i nie jest wysyłany do urządzenia.",
+            "ru": "Экспериментальная настройка хранится только локально. Атрибут switchActions не определён и не отправляется устройству.",
+            "sv": "Experimentell inställning som endast sparas lokalt. Attributet switchActions är inte definierat och skickas inte till enheten."
+          }
         }
       ]
     }
