@@ -1,24 +1,84 @@
-Sonoff Zigbee
+SONOFF Zigbee for Homey
 
-The Homey App will add support for Sonoff Devices.
+Version 2.3.0
 
-Support devices:
--Sonoff SNZB-01  (Square button)
--Sonoff SNZB-01P (Round button)
--Sonoff SNZB-02  (Square thermometer)
--Sonoff SNZB-02D (Thermometer with display)
--Sonoff SNZB-02P (Round thermometer)
--Sonoff SNZB-03  (Motion detector)
--Sonoff SNZB-03P (Motion detector)
--Sonoff SNZB-04  (Door/window contact)
--Sonoff SNZB-04P (Door/window contact)
--Sonoff SNZB-06P (Presence detector)
--Sonoff ZBCurtain (Curtain)
--Sonoff TRVZB (Radiator valve)
--Sonoff ZBMINI (Switch)
--Sonoff ZBMINI-L (Switch)
--Sonoff ZBMINI-L2 (Switch)
--Sonoff ZBMINIR2 (Switch / Routing)
--Sonoff MINI-ZB2GS (Smart Switch 2-channel)
--Sonoff MINI-ZB2GS-L (Smart Switch 2-channel)
--Sonoff RF/TX devices (send and receive)
+This app connects supported SONOFF Zigbee devices to Homey. It provides Zigbee control, device settings, and Homey Flow support for the drivers included in this version.
+
+Supported drivers
+
+Sonoff Basic DIN Rail Switch ZB1GSP
+- DIN rail switch with power monitoring
+- On/off control
+- Power, voltage, and current measurements
+- Imported, exported, daily, monthly, and yesterday energy values
+- Overload and voltage/current protection settings
+- Power-on behavior, inching, network indicator, and relay options
+
+MINI-ZB2GS Smart Switch
+- Two-channel Zigbee smart switch
+- Independent on/off control for channels 1 and 2
+- Switch mode, detach mode, power-on behavior, delay, and inching settings
+- Network indicator, Turbo mode, and Sonoff-specific controls
+
+MINI-ZB2GS-L Smart Switch
+- Two-channel Zigbee smart switch
+- Independent on/off control for channels 1 and 2
+- Switch mode, detach mode, power-on behavior, delay, and inching settings
+- Sonoff-specific switch configuration
+
+SONOFF MINI-ZBRBS Roller Shutter
+- Zigbee roller-shutter position control
+- Open, close, and stop operation
+- Optional Open/Stop/Close state controls
+- Open, Stop, and Close Then-flow cards
+- Automatic and manual motor calibration
+- Calibration status monitoring
+- Motor direction reversal
+- Optional position inversion
+- External trigger and single-switch settings stored locally
+
+MINI-ZBRBS settings
+
+State control
+- Disabled by default
+- When enabled, Open/Stop/Close controls are shown in addition to percentage control
+- Some external integrations, including Alexa, may not recognize the device while this is enabled
+
+Invert position
+- Changes how motor positions are reported and requested
+
+Motor calibration
+- Start automatic calibration
+- Start manual calibration
+- Mark the fully opened position
+- Mark the fully closed position
+- Clear calibration
+- The action resets to (no action) after use
+
+Motor calibration status
+- Shows whether the motor limits are calibrated
+- Preserved across app updates when the device status cannot be read temporarily
+
+Motor direction mode
+- Normal: use the standard motor direction
+- Reverse: reverse Open and Close motor commands
+
+Position control requires completed motor calibration. Perform calibration only when the cover and motor can move freely and without obstruction.
+
+MINI-ZBRBS Flow cards
+
+Then
+- Open MINI-ZBRBS
+- Stop MINI-ZBRBS
+- Close MINI-ZBRBS
+
+These cards work independently of the State control setting.
+
+Pairing
+
+Use the pairing instructions shown in the Homey app for each device. Keep the Zigbee coordinator powered and within range during pairing.
+
+For the MINI-ZBRBS, hold the button on the back for approximately five seconds, or rapidly press one of the two switch inputs five times.
+
+
+The app is maintained as an independent Homey integration for supported SONOFF Zigbee devices.
