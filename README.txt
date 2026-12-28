@@ -1,6 +1,6 @@
 SONOFF Zigbee for Homey
 
-Version 2.3.0
+Version 2.4.0
 
 This app connects supported SONOFF Zigbee devices to Homey. It provides Zigbee control, device settings, and Homey Flow support for the drivers included in this version.
 
@@ -31,6 +31,7 @@ SONOFF MINI-ZBRBS Roller Shutter
 - Open, close, and stop operation
 - Optional Open/Stop/Close state controls
 - Open, Stop, and Close Then-flow cards
+- Position-based And-flow conditions
 - Automatic and manual motor calibration
 - Calibration status monitoring
 - Motor direction reversal
@@ -73,6 +74,14 @@ Then
 - Close MINI-ZBRBS
 
 These cards work independently of the State control setting.
+
+And
+- The position is a selected percentage
+- The position is greater than a selected percentage
+- The position is less than a selected percentage
+- The position is between two selected percentages
+
+The position conditions use inclusive percentage values from 0% to 100%.
 
 Pairing
 
