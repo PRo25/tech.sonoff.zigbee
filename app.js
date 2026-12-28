@@ -43,6 +43,37 @@ class SonoffZigbeeApp extends Homey.App {
         return true;
       });
     }
+
+    const getPositionPercent = args => {
+      const position = args.device.getCapabilityValue('windowcoverings_set');
+      return Number.isFinite(position) ? Math.round(position * 100) : null;
+    };
+
+    this.homey.flow.getConditionCard('MINI-ZBRBS:position_is')
+      .registerRunListener(async args => {
+        const position = getPositionPercent(args);
+        return position !== null && position === Math.round(Number(args.Value));
+      });
+
+    this.homey.flow.getConditionCard('MINI-ZBRBS:position_greater')
+      .registerRunListener(async args => {
+        const position = getPositionPercent(args);
+        return position !== null && position > Number(args.Value);
+      });
+
+    this.homey.flow.getConditionCard('MINI-ZBRBS:position_less')
+      .registerRunListener(async args => {
+        const position = getPositionPercent(args);
+        return position !== null && position < Number(args.Value);
+      });
+
+    this.homey.flow.getConditionCard('MINI-ZBRBS:position_between')
+      .registerRunListener(async args => {
+        const position = getPositionPercent(args);
+        const min = Number(args.MinValue);
+        const max = Number(args.MaxValue);
+        return position !== null && min <= max && position >= min && position <= max;
+      });
   }
 }
 

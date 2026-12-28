@@ -51,5 +51,40 @@
         "sv": "Stäng"
       }
     }
+  ],
+  "conditions": [
+    {
+      "id": "MINI-ZBRBS:position_is",
+      "title": { "en": "The position is", "nl": "De positie is", "da": "Positionen er", "de": "Die Position ist", "es": "La posición es", "fr": "La position est", "it": "La posizione è", "ko": "위치가", "no": "Posisjonen er", "pl": "Pozycja wynosi", "ru": "Положение составляет", "sv": "Positionen är" },
+      "titleFormatted": { "en": "The position is [[Value]]%", "nl": "De positie is [[Value]]%", "da": "Positionen er [[Value]]%", "de": "Die Position ist [[Value]]%", "es": "La posición es [[Value]]%", "fr": "La position est [[Value]]%", "it": "La posizione è [[Value]]%", "ko": "위치가 [[Value]]%입니다", "no": "Posisjonen er [[Value]]%", "pl": "Pozycja wynosi [[Value]]%", "ru": "Положение составляет [[Value]]%", "sv": "Positionen är [[Value]]%" },
+      "args": [
+        { "name": "Value", "type": "number", "min": 0, "max": 100, "step": 1 }
+      ]
+    },
+    {
+      "id": "MINI-ZBRBS:position_greater",
+      "title": { "en": "The position is greater than", "nl": "De positie is groter dan", "da": "Positionen er større end", "de": "Die Position ist größer als", "es": "La posición es mayor que", "fr": "La position est supérieure à", "it": "La posizione è maggiore di", "ko": "위치가 ...보다 큽니다", "no": "Posisjonen er større enn", "pl": "Pozycja jest większa niż", "ru": "Положение больше", "sv": "Positionen är större än" },
+      "titleFormatted": { "en": "The position is greater than [[Value]]%", "nl": "De positie is groter dan [[Value]]%", "da": "Positionen er større end [[Value]]%", "de": "Die Position ist größer als [[Value]]%", "es": "La posición es mayor que [[Value]]%", "fr": "La position est supérieure à [[Value]]%", "it": "La posizione è maggiore di [[Value]]%", "ko": "위치가 [[Value]]%보다 큽니다", "no": "Posisjonen er større enn [[Value]]%", "pl": "Pozycja jest większa niż [[Value]]%", "ru": "Положение больше [[Value]]%", "sv": "Positionen är större än [[Value]]%" },
+      "args": [
+        { "name": "Value", "type": "number", "min": 0, "max": 100, "step": 1 }
+      ]
+    },
+    {
+      "id": "MINI-ZBRBS:position_less",
+      "title": { "en": "The position is less than", "nl": "De positie is kleiner dan", "da": "Positionen er mindre end", "de": "Die Position ist kleiner als", "es": "La posición es menor que", "fr": "La position est inférieure à", "it": "La posizione è minore di", "ko": "위치가 ...보다 작습니다", "no": "Posisjonen er mindre enn", "pl": "Pozycja jest mniejsza niż", "ru": "Положение меньше", "sv": "Positionen är mindre än" },
+      "titleFormatted": { "en": "The position is less than [[Value]]%", "nl": "De positie is kleiner dan [[Value]]%", "da": "Positionen er mindre end [[Value]]%", "de": "Die Position ist kleiner als [[Value]]%", "es": "La posición es menor que [[Value]]%", "fr": "La position est inférieure à [[Value]]%", "it": "La posizione è minore di [[Value]]%", "ko": "위치가 [[Value]]%보다 작습니다", "no": "Posisjonen er mindre enn [[Value]]%", "pl": "Pozycja jest mniejsza niż [[Value]]%", "ru": "Положение меньше [[Value]]%", "sv": "Positionen är mindre än [[Value]]%" },
+      "args": [
+        { "name": "Value", "type": "number", "min": 0, "max": 100, "step": 1 }
+      ]
+    },
+    {
+      "id": "MINI-ZBRBS:position_between",
+      "title": { "en": "The position is between", "nl": "De positie ligt tussen", "da": "Positionen ligger mellem", "de": "Die Position liegt zwischen", "es": "La posición está entre", "fr": "La position est comprise entre", "it": "La posizione è compresa tra", "ko": "위치가 ... 사이입니다", "no": "Posisjonen er mellom", "pl": "Pozycja mieści się między", "ru": "Положение находится между", "sv": "Positionen ligger mellan" },
+      "titleFormatted": { "en": "The position is between [[MinValue]]% and [[MaxValue]]%", "nl": "De positie ligt tussen [[MinValue]]% en [[MaxValue]]%", "da": "Positionen ligger mellem [[MinValue]]% og [[MaxValue]]%", "de": "Die Position liegt zwischen [[MinValue]]% und [[MaxValue]]%", "es": "La posición está entre [[MinValue]]% y [[MaxValue]]%", "fr": "La position est comprise entre [[MinValue]]% et [[MaxValue]]%", "it": "La posizione è compresa tra [[MinValue]]% e [[MaxValue]]%", "ko": "위치가 [[MinValue]]%와 [[MaxValue]]% 사이입니다", "no": "Posisjonen er mellom [[MinValue]]% og [[MaxValue]]%", "pl": "Pozycja mieści się między [[MinValue]]% a [[MaxValue]]%", "ru": "Положение находится между [[MinValue]]% и [[MaxValue]]%", "sv": "Positionen ligger mellan [[MinValue]]% och [[MaxValue]]%" },
+      "args": [
+        { "name": "MinValue", "type": "number", "min": 0, "max": 100, "step": 1 },
+        { "name": "MaxValue", "type": "number", "min": 0, "max": 100, "step": 1 }
+      ]
+    }
   ]
 }
