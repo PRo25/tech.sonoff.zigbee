@@ -44,8 +44,8 @@
     "developers": []
   },
   "images": {
-    "large": "assets/images/large.png",
-    "small": "assets/images/small.png"
+    "large": "assets/images/large-2.4.0.png",
+    "small": "assets/images/small-2.4.0.png"
   },
   "speech": [],
   "bugs": {
