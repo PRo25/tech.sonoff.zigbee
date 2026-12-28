@@ -67,6 +67,7 @@ class SonoffMINIZBRBS extends ZigBeeDevice {
 
         this._rawLiftPosition = null;
         this._liftLimits = { open: null, closed: null };
+        this._motorCalibrationStatusKnown = false;
         this.registerCapability('windowcoverings_set', CLUSTER.WINDOW_COVERING, {
             endpoint: 1,
             get: 'currentPositionLiftPercentage',
@@ -118,11 +119,15 @@ class SonoffMINIZBRBS extends ZigBeeDevice {
         if (sonoffCluster?.constructor?.attributes?.motorTravelCalibrationStatus) {
             sonoffCluster.on('attr.motorTravelCalibrationStatus', value => {
                 this.log(`[SonoffCluster] motorTravelCalibrationStatus:`, value);
-                this.setCalibrationStatus(value === 1 ? 'Calibrated' : 'Uncalibrated');
+                if (Number.isFinite(value)) {
+                    this._motorCalibrationStatusKnown = true;
+                    this.setCalibrationStatus(value === 1 ? 'Calibrated' : 'Uncalibrated');
+                }
             });
             try {
                 const attributes = await sonoffCluster.readAttributes(['motorTravelCalibrationStatus']);
                 if (Number.isFinite(attributes.motorTravelCalibrationStatus)) {
+                    this._motorCalibrationStatusKnown = true;
                     this.setCalibrationStatus(attributes.motorTravelCalibrationStatus === 1 ? 'Calibrated' : 'Uncalibrated');
                 }
             } catch (error) {
@@ -167,7 +172,6 @@ class SonoffMINIZBRBS extends ZigBeeDevice {
             this.updateCalibrationStatus(attributes);
         } catch (error) {
             this.error('[WindowCovering] Initial attribute read failed:', error.message);
-            this.setCalibrationStatus('Unknown');
         }
     }
 
@@ -178,10 +182,13 @@ class SonoffMINIZBRBS extends ZigBeeDevice {
         if (Number.isFinite(attributes.installedClosedLimitLift)) {
             this._liftLimits.closed = attributes.installedClosedLimitLift;
         }
+        if (this._motorCalibrationStatusKnown) return;
+
         const { open: openLimit, closed: closedLimit } = this._liftLimits;
         if (!Number.isFinite(openLimit) || !Number.isFinite(closedLimit)) {
-            this.setCalibrationStatus('Unknown');
-        } else if (openLimit === 0 || closedLimit === 0) {
+            return;
+        }
+        if (openLimit === 0 || closedLimit === 0) {
             this.setCalibrationStatus('Uncalibrated (motor limit is 0)');
         } else {
             this.setCalibrationStatus('Calibrated');
@@ -189,6 +196,11 @@ class SonoffMINIZBRBS extends ZigBeeDevice {
     }
 
     setCalibrationStatus(value) {
+        if (value === 'Unknown') {
+            const persistedStatus = this.getSetting('calibration_status');
+            if (persistedStatus && persistedStatus !== 'Unknown') return;
+        }
+
         const settings = { calibration_status: value };
         if (value === 'Calibrated') {
             settings.calibration_action = 'none';
