@@ -6,7 +6,7 @@
     "local",
     "cloud"
   ],
-  "brandColor": "#0099CC",
+  "brandColor": "#000000",
   "name": {
     "en": "Sonoff (PRo25)",
     "nl": "Sonoff (PRo25)",
@@ -39,17 +39,8 @@
   "version": "2.3.0",
   "compatibility": ">=5.0.0",
   "author": {
-    "name": "Håkan Åkerberg",
-    "email": "hakan@tarra.se"
+    "name": "Pedro Rodrigues"
   },
-  "contributing": {
-    "donate": {
-      "paypal": {
-        "username": "shellyforhass"
-      }
-    }
-  },
-  "support": "mailto:info@styrahem.se",
   "contributors": {
     "developers": []
   },
@@ -59,9 +50,9 @@
   },
   "speech": [],
   "bugs": {
-    "url": "https://github.com/StyraHem/Homey.Sonoff.Zigbee/issues"
+    "url": "https://github.com/PRo25/tech.sonoff.zigbee/tree/develop/2.0"
   },
-  "source": "https://github.com/StyraHem/Homey.Sonoff.Zigbee",
+  "source": "https://github.com/PRo25/tech.sonoff.zigbee/tree/develop/2.0",
   "flow": {
     "actions": [
       {
