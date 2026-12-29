@@ -11,6 +11,9 @@ Cluster.addCluster(SonoffCluster);
 
 const SonoffBase = require('../sonoffbase');
 
+const zclNodeIdentity = new WeakMap();
+let zclNodeIdentityCounter = 0;
+
 class MyOnOffBoundCluster extends BoundCluster {
     /**
      * @private
@@ -65,10 +68,19 @@ class SonoffMINIZB2GS extends SonoffBase {
     }
 
     async onNodeInit({ zclNode }) {
-        super.onNodeInit({ zclNode });
+        await super.onNodeInit({ zclNode });
 
         const ep = this.endpointId;
-        this.log(`MINI-ZB2GS Channel ${ep} initializing (Device ID: ${this.getData().id})`);
+        const data = this.getData() || {};
+        const nodeKey = this.getPhysicalNodeKey(zclNode);
+        this.log(`[MINI-ZB2GS] onNodeInit`, {
+            data,
+            subDeviceId: data.subDeviceId,
+            endpointId: ep,
+            nodeKey,
+            netAddress: zclNode?.endpoints?.[ep]?.node?.netAddress,
+        });
+        this.log(`MINI-ZB2GS Channel ${ep} initializing (Device ID: ${data.id})`);
 
         if (this.zclNode && this.zclNode.endpoints[ep]) {
             this.log(`Endpoint ${ep} exists. Clusters:`, Object.keys(this.zclNode.endpoints[ep].clusters));
@@ -108,9 +120,20 @@ class SonoffMINIZB2GS extends SonoffBase {
                 // Normal mode: Send the command through the root device's zclNode context to ensure
                 // that when the Zigbee response arrives homey delivers it to the root ZCL context, 
                 // resolving the transaction handler properly (prevents timeout on sub-devices).
-                const targetZclNode = ep === 1 ? this.zclNode : this.getSiblingDevice()?.zclNode;
-                if (!targetZclNode) {
-                    this.error(`Cannot send on/off command: target ZCL node not found for endpoint ${ep}`);
+                if (ep === 2) {
+                    this.log(`[Channel 2] Sending on/off through this physical zclNode`, {
+                        nodeKey: this.getPhysicalNodeKey(),
+                        subDeviceId: this.getData()?.subDeviceId,
+                        endpointId: ep,
+                    });
+                }
+                const targetZclNode = this.zclNode;
+                if (!targetZclNode?.endpoints?.[ep]) {
+                    this.error(`Cannot send on/off command: endpoint ${ep} not found on this physical zclNode`, {
+                        nodeKey: this.getPhysicalNodeKey(),
+                        subDeviceId: this.getData()?.subDeviceId,
+                        endpointId: ep,
+                    });
                     return;
                 }
 
@@ -288,7 +311,12 @@ class SonoffMINIZB2GS extends SonoffBase {
      * Reads the current bitmap, modifies the relevant bit, and writes back.
      */
     async updateDetachRelay(enabled) {
-        this.log(`[DetachRelay] Updating for channel ${this.endpointId}: ${enabled}`);
+        this.log(`[DetachRelay] Updating detach state`, {
+            enabled,
+            nodeKey: this.getPhysicalNodeKey(),
+            subDeviceId: this.getData()?.subDeviceId,
+            endpointId: this.endpointId,
+        });
 
         // Zigbee responses always arrive on the root device's cluster instance.
         // If we are the sub-device (channel 2), delegate to the root (channel 1) to
@@ -452,10 +480,18 @@ class SonoffMINIZB2GS extends SonoffBase {
                         this.log(`[Proxy Channel 2] onOff report received: `, value);
                         const sibling = this.getSiblingDevice();
                         if (sibling) {
-                            this.log(`[Proxy Channel 2] Updating sibling device UI to: `, !!value);
+                            this.log(`[Proxy Channel 2] Updating verified sibling device UI`, {
+                                nodeKey: this.getPhysicalNodeKey(),
+                                siblingNodeKey: sibling.getPhysicalNodeKey?.(),
+                                siblingSubDeviceId: sibling.getData()?.subDeviceId,
+                                value: !!value,
+                            });
                             sibling.setCapabilityValue('onoff', !!value).catch(this.error);
                         } else {
-                            this.error(`[Proxy Channel 2] Sibling device NOT FOUND`);
+                            this.error(`[Proxy Channel 2] Verified sibling NOT FOUND; proxy update aborted`, {
+                                nodeKey: this.getPhysicalNodeKey(),
+                                rootData: this.getData(),
+                            });
                         }
                     });
                     this.log(`[Proxy] ep2 attr.onOff listener registered successfully`);
@@ -591,16 +627,57 @@ class SonoffMINIZB2GS extends SonoffBase {
      * Returns the sibling device (the other channel of the same physical unit).
      * Both sub-devices share the same ZCLNode instance, so we match on that reference.
      */
+    getPhysicalNodeKey(zclNode = this.zclNode) {
+        if (zclNode) {
+            if (!zclNodeIdentity.has(zclNode)) {
+                zclNodeIdentity.set(zclNode, `zcl:${++zclNodeIdentityCounter}`);
+            }
+            const zclKey = zclNodeIdentity.get(zclNode);
+            const data = this.getData() || {};
+            const ieee = zclNode?.endpoint?.node?.ieeeAddress
+                ?? zclNode?.endpoint?.node?.ieee
+                ?? zclNode?.endpoints?.[this.endpointId]?.node?.ieeeAddress
+                ?? zclNode?.endpoints?.[this.endpointId]?.node?.ieee
+                ?? data.ieeeAddress
+                ?? data.ieee;
+            return ieee ? `ieee:${String(ieee).trim().toLowerCase()}` : zclKey;
+        }
+        return null;
+    }
+
     getSiblingDevice() {
-        const myNodeId = this.zclNode?.endpoint?.node?.netAddress || this.getData()?.id;
+        const myNodeKey = this.getPhysicalNodeKey();
+        const mySubDeviceId = this.getData()?.subDeviceId ?? null;
+        if (!myNodeKey) {
+            this.error('[getSiblingDevice] Physical node identity unavailable; aborting sibling lookup.', {
+                data: this.getData(),
+                endpointId: this.endpointId,
+                subDeviceId: mySubDeviceId,
+            });
+            return null;
+        }
+
         const sibling = this.driver.getDevices().find(device => {
             if (device === this) return false;
-            const otherNodeId = device.zclNode?.endpoint?.node?.netAddress || device.getData()?.id;
-            return otherNodeId === myNodeId;
+            const otherSubDeviceId = device.getData()?.subDeviceId ?? null;
+            const expectedSubDeviceId = mySubDeviceId === 'secondChannel' ? null : 'secondChannel';
+            if (otherSubDeviceId !== expectedSubDeviceId) return false;
+            return device.getPhysicalNodeKey?.() === myNodeKey;
         });
 
         if (!sibling) {
-            this.log(`[getSiblingDevice] No sibling found. My Node ID: ${myNodeId}, Devices online: ${this.driver.getDevices().length}`);
+            this.error('[getSiblingDevice] No verified sibling for physical node.', {
+                myNodeKey,
+                mySubDeviceId,
+                endpointId: this.endpointId,
+                devices: this.driver.getDevices().length,
+            });
+        } else {
+            this.log('[getSiblingDevice] Verified sibling:', {
+                myNodeKey,
+                siblingNodeKey: sibling.getPhysicalNodeKey?.(),
+                siblingSubDeviceId: sibling.getData()?.subDeviceId,
+            });
         }
         return sibling;
     }
