@@ -1,6 +1,6 @@
 SONOFF Zigbee for Homey
 
-Version 2.5.0
+Version 2.5.1
 
 This app connects supported SONOFF Zigbee devices to Homey. It provides Zigbee control, device settings, and Homey Flow support for the drivers included in this version.
 
@@ -17,12 +17,14 @@ Sonoff Basic DIN Rail Switch ZB1GSP
 MINI-ZB2GS Smart Switch
 - Two-channel Zigbee smart switch
 - Independent on/off control for channels 1 and 2
+- Strict channel 2 routing isolation for multiple paired MINI-ZB2GS devices
 - Switch mode, Detach switch, power-on behavior, delay, and inching settings
 - Network indicator, Turbo mode, and Sonoff-specific controls
 
 MINI-ZB2GS-L Smart Switch
 - Two-channel Zigbee smart switch
 - Independent on/off control for channels 1 and 2
+- Strict channel 2 routing isolation for multiple paired MINI-ZB2GS devices
 - Switch mode, Detach switch, power-on behavior, delay, and inching settings
 - Sonoff-specific switch configuration
 
