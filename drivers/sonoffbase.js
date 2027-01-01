@@ -23,9 +23,10 @@ class SonoffBase extends ZigBeeDevice {
 
 		this.log(`[Self-healing Debug] Device: ${this.getName()}, Manifest capabilities:`, manifestCapabilities, 'Device capabilities:', this.getCapabilities());
 		for (const cap of manifestCapabilities) {
+			if (!this.shouldRestoreCapability(cap)) continue;
 			if (!this.hasCapability(cap)) {
 				this.log(`[Self-healing] Restoring missing capability: ${cap}`);
-				this.addCapability(cap).catch(this.error);
+				await this.addCapability(cap).catch(this.error);
 			}
 		}
 
@@ -41,6 +42,10 @@ class SonoffBase extends ZigBeeDevice {
 		}
 
 		await super.onInit();
+	}
+
+	shouldRestoreCapability() {
+		return true;
 	}
 
 	async onNodeInit({zclNode}, options) {

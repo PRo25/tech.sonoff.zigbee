@@ -1,5 +1,43 @@
 [
   {
+    "id": "show_exported_energy",
+    "type": "checkbox",
+    "value": true,
+    "label": {
+      "en": "Show exported energy",
+      "nl": "Geëxporteerde energie tonen",
+      "da": "Vis eksporteret energi",
+      "de": "Exportierte Energie anzeigen",
+      "es": "Mostrar energía exportada",
+      "fr": "Afficher l'énergie exportée",
+      "it": "Mostra energia esportata",
+      "ko": "수출 에너지 표시",
+      "no": "Vis eksportert energi",
+      "pl": "Pokaż energię oddaną",
+      "ru": "Показывать переданную энергию",
+      "sv": "Visa exporterad energi"
+    }
+  },
+  {
+    "id": "show_yesterday_energy",
+    "type": "checkbox",
+    "value": true,
+    "label": {
+      "en": "Show energy yesterday",
+      "nl": "Energie van gisteren tonen",
+      "da": "Vis energi fra i går",
+      "de": "Energie von gestern anzeigen",
+      "es": "Mostrar energía de ayer",
+      "fr": "Afficher l'énergie d'hier",
+      "it": "Mostra energia di ieri",
+      "ko": "어제 에너지 표시",
+      "no": "Vis energi fra i går",
+      "pl": "Pokaż energię z wczoraj",
+      "ru": "Показывать энергию за вчера",
+      "sv": "Visa gårdagens energi"
+    }
+  },
+  {
     "id": "network_indicator",
     "type": "checkbox",
     "value": true,
