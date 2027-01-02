@@ -1,6 +1,6 @@
 SONOFF Zigbee for Homey
 
-Version 2.6.0
+Version 2.6.1
 
 This app connects supported SONOFF Zigbee devices to Homey. It provides Zigbee control, device settings, and Homey Flow support for the drivers included in this version.
 
