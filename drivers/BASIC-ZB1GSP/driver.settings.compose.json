@@ -2,7 +2,7 @@
   {
     "id": "show_exported_energy",
     "type": "checkbox",
-    "value": true,
+    "value": false,
     "label": {
       "en": "Show exported energy",
       "nl": "Geëxporteerde energie tonen",
@@ -21,7 +21,7 @@
   {
     "id": "show_yesterday_energy",
     "type": "checkbox",
-    "value": true,
+    "value": false,
     "label": {
       "en": "Show energy yesterday",
       "nl": "Energie van gisteren tonen",

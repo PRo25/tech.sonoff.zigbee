@@ -111,6 +111,7 @@
       }
     },
     "meter_power.yesterday": {
+      "preventInsights": true,
       "title": {
         "en": "Energy yesterday",
         "nl": "Energie gisteren",
