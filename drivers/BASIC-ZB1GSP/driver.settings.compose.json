@@ -1,41 +1,93 @@
 [
   {
-    "id": "show_exported_energy",
-    "type": "checkbox",
-    "value": false,
+    "type": "group",
     "label": {
-      "en": "Show exported energy",
-      "nl": "Geëxporteerde energie tonen",
-      "da": "Vis eksporteret energi",
-      "de": "Exportierte Energie anzeigen",
-      "es": "Mostrar energía exportada",
-      "fr": "Afficher l'énergie exportée",
-      "it": "Mostra energia esportata",
-      "ko": "수출 에너지 표시",
-      "no": "Vis eksportert energi",
-      "pl": "Pokaż energię oddaną",
-      "ru": "Показывать переданную энергию",
-      "sv": "Visa exporterad energi"
-    }
-  },
-  {
-    "id": "show_yesterday_energy",
-    "type": "checkbox",
-    "value": false,
-    "label": {
-      "en": "Show energy yesterday",
-      "nl": "Energie van gisteren tonen",
-      "da": "Vis energi fra i går",
-      "de": "Energie von gestern anzeigen",
-      "es": "Mostrar energía de ayer",
-      "fr": "Afficher l'énergie d'hier",
-      "it": "Mostra energia di ieri",
-      "ko": "어제 에너지 표시",
-      "no": "Vis energi fra i går",
-      "pl": "Pokaż energię z wczoraj",
-      "ru": "Показывать энергию за вчера",
-      "sv": "Visa gårdagens energi"
-    }
+      "en": "Energy details",
+      "nl": "Energiedetails",
+      "da": "Energioplysninger",
+      "de": "Energiedetails",
+      "es": "Detalles de energía",
+      "fr": "Détails de l'énergie",
+      "it": "Dettagli energia",
+      "ko": "에너지 세부 정보",
+      "no": "Energidetaljer",
+      "pl": "Szczegóły energii",
+      "ru": "Сведения об энергии",
+      "sv": "Energidetaljer"
+    },
+    "children": [
+      {
+        "id": "has_exported_energy",
+        "type": "label",
+        "value": "no",
+        "label": {
+          "en": "Has exported energy",
+          "nl": "Heeft geëxporteerde energie",
+          "da": "Har eksporteret energi",
+          "de": "Hat exportierte Energie",
+          "es": "Tiene energía exportada",
+          "fr": "Dispose d'énergie exportée",
+          "it": "Ha energia esportata",
+          "ko": "수출 에너지 보유",
+          "no": "Har eksportert energi",
+          "pl": "Ma energię oddaną",
+          "ru": "Есть переданная энергия",
+          "sv": "Har exporterad energi"
+        }
+      },
+      {
+        "id": "show_exported_energy",
+        "type": "checkbox",
+        "value": false,
+        "label": {
+          "en": "Show exported energy",
+          "nl": "Geëxporteerde energie tonen",
+          "da": "Vis eksporteret energi",
+          "de": "Exportierte Energie anzeigen",
+          "es": "Mostrar energía exportada",
+          "fr": "Afficher l'énergie exportée",
+          "it": "Mostra energia esportata",
+          "ko": "수출 에너지 표시",
+          "no": "Vis eksportert energi",
+          "pl": "Pokaż energię oddaną",
+          "ru": "Показывать переданную энергию",
+          "sv": "Visa exporterad energi"
+        },
+        "hint": {
+          "en": "This setting has effect only when Has exported energy is yes.",
+          "nl": "Deze instelling heeft alleen effect wanneer Heeft geëxporteerde energie op ja staat.",
+          "da": "Denne indstilling har kun effekt, når Har eksporteret energi er ja.",
+          "de": "Diese Einstellung wirkt nur, wenn Hat exportierte Energie auf ja steht.",
+          "es": "Esta opción solo tiene efecto cuando Tiene energía exportada es sí.",
+          "fr": "Ce réglage n’a d’effet que lorsque Dispose d'énergie exportée est sur oui.",
+          "it": "Questa impostazione ha effetto solo quando Ha energia esportata è sì.",
+          "ko": "이 설정은 수출 에너지 보유가 예일 때만 적용됩니다.",
+          "no": "Denne innstillingen har bare effekt når Har eksportert energi er ja.",
+          "pl": "To ustawienie działa tylko wtedy, gdy Ma energię oddaną ma wartość tak.",
+          "ru": "Эта настройка действует только при значении Есть переданная энергия — да.",
+          "sv": "Den här inställningen gäller bara när Har exporterad energi är ja."
+        }
+      },
+      {
+        "id": "show_yesterday_energy",
+        "type": "checkbox",
+        "value": false,
+        "label": {
+          "en": "Show energy yesterday",
+          "nl": "Energie van gisteren tonen",
+          "da": "Vis energi fra i går",
+          "de": "Energie von gestern anzeigen",
+          "es": "Mostrar energía de ayer",
+          "fr": "Afficher l'énergie d'hier",
+          "it": "Mostra energia di ieri",
+          "ko": "어제 에너지 표시",
+          "no": "Vis energi fra i går",
+          "pl": "Pokaż energię z wczoraj",
+          "ru": "Показывать энергию за вчера",
+          "sv": "Visa gårdagens energi"
+        }
+      }
+    ]
   },
   {
     "id": "network_indicator",

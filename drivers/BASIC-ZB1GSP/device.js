@@ -16,8 +16,9 @@ const AVAILABILITY_BOOT_GRACE_MS = 5 * 60 * 1000;
 const AVAILABILITY_FAILURE_THRESHOLD = 5;
 const AVAILABILITY_FAILURE_BURST_MS = 5000;
 const AVAILABILITY_DISABLED_CHECK_MS = 60000;
+const EXPORTED_ENERGY_CAPABILITIES = ['meter_power.exported', 'meter_power.exported.today', 'meter_power.exported.month'];
 const ENERGY_CAPABILITIES_BY_SETTING = {
-    show_exported_energy: ['meter_power.exported', 'meter_power.exported.today', 'meter_power.exported.month'],
+    show_exported_energy: EXPORTED_ENERGY_CAPABILITIES,
     show_yesterday_energy: ['meter_power.yesterday'],
 };
 const ENERGY_SETTING_BY_CAPABILITY = Object.fromEntries(
@@ -166,13 +167,21 @@ class SonoffBasicZB1GSP extends SonoffBase {
 
     shouldRestoreCapability(capability) {
         const setting = ENERGY_SETTING_BY_CAPABILITY[capability];
-        return !setting || this.getSetting(setting) !== false;
+        if (!setting) return true;
+        if (EXPORTED_ENERGY_CAPABILITIES.includes(capability)) {
+            return this.getSetting('has_exported_energy') === 'yes'
+                && this.getSetting('show_exported_energy') !== false;
+        }
+        return this.getSetting(setting) !== false;
     }
 
     async applyEnergyCapabilitySettings(settings) {
         let changed = false;
         for (const [setting, capabilities] of Object.entries(ENERGY_CAPABILITIES_BY_SETTING)) {
-            const show = settings[setting] !== false;
+            let show = settings[setting] !== false;
+            if (setting === 'show_exported_energy') {
+                show = show && settings.has_exported_energy === 'yes';
+            }
             for (const capability of capabilities) {
                 if (show && !this.hasCapability(capability)) {
                     await this.addCapability(capability);
@@ -255,17 +264,30 @@ class SonoffBasicZB1GSP extends SonoffBase {
                 }
             });
             sonoffCluster.on('attr.outputEnergyToday', value => {
-                if (this.isValidReading(value) && this.hasCapability('meter_power.exported.today')) {
-                    this.setCapabilityValue('meter_power.exported.today', value / 1000).catch(this.error);
-                }
+                if (!this.isValidReading(value)) return;
+                this.updateExportedEnergySupport(true)
+                    .then(() => {
+                        if (this.hasCapability('meter_power.exported.today')) {
+                            return this.setCapabilityValue('meter_power.exported.today', value / 1000);
+                        }
+                    })
+                    .catch(this.error);
             });
             sonoffCluster.on('attr.outputEnergyMonth', value => {
-                if (this.isValidReading(value) && this.hasCapability('meter_power.exported.month')) {
-                    this.setCapabilityValue('meter_power.exported.month', value / 1000).catch(this.error);
-                }
+                if (!this.isValidReading(value)) return;
+                this.updateExportedEnergySupport(true)
+                    .then(() => {
+                        if (this.hasCapability('meter_power.exported.month')) {
+                            return this.setCapabilityValue('meter_power.exported.month', value / 1000);
+                        }
+                    })
+                    .catch(this.error);
             });
             sonoffCluster.on('attr.totalOutputEnergyConsumption', value => {
-                this.setExportedTotalEnergy(value);
+                if (!this.isValidReading(value)) return;
+                this.updateExportedEnergySupport(true)
+                    .then(() => this.setExportedTotalEnergy(value))
+                    .catch(this.error);
             });
         }
 
@@ -472,6 +494,21 @@ class SonoffBasicZB1GSP extends SonoffBase {
             if (this.isValidReading(values.energyYesterday) && this.hasCapability('meter_power.yesterday')) {
                 await this.setCapabilityValue('meter_power.yesterday', values.energyYesterday / 1000);
             }
+            const exportReadings = [
+                values.outputEnergyToday,
+                values.outputEnergyMonth,
+                values.totalOutputEnergyConsumption,
+            ];
+            const hasExportedEnergy = exportReadings.some(value => this.isValidReading(value));
+            const allExportReadingsReportedUnsupported = exportReadings.length > 0
+                && exportReadings.every(value => value === 0xffffffff);
+
+            if (hasExportedEnergy) {
+                await this.updateExportedEnergySupport(true);
+            } else if (allExportReadingsReportedUnsupported) {
+                await this.updateExportedEnergySupport(false);
+            }
+
             if (this.isValidReading(values.outputEnergyToday) && this.hasCapability('meter_power.exported.today')) {
                 await this.setCapabilityValue('meter_power.exported.today', values.outputEnergyToday / 1000);
             }
@@ -693,6 +730,19 @@ class SonoffBasicZB1GSP extends SonoffBase {
     setExportedTotalEnergy(wattHours) {
         if (!Number.isFinite(wattHours) || !this.hasCapability('meter_power.exported')) return;
         this.setCapabilityValue('meter_power.exported', wattHours / 1000).catch(this.error);
+    }
+
+    async updateExportedEnergySupport(hasExportedEnergy) {
+        const value = hasExportedEnergy ? 'yes' : 'no';
+        if (this.getSetting('has_exported_energy') !== value) {
+            await this.setSettings({ has_exported_energy: value });
+        }
+
+        const settings = {
+            ...this.getSettings(),
+            has_exported_energy: value,
+        };
+        await this.applyEnergyCapabilitySettings(settings);
     }
 
     handleFaultCode(value) {
